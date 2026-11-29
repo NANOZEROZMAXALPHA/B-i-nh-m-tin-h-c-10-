@@ -1,0 +1,2630 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ATLAS VŨ TRỤ — Toàn Bộ Nhận Thức Nhân Loại</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    :root {
+      --bg-void: #03050a;
+      --accent-cyan: #22d3ee;
+      --accent-indigo: #818cf8;
+      --accent-amber: #fbbf24;
+      --accent-emerald: #34d399;
+      --accent-rose: #fb7185;
+    }
+
+    * {
+      box-sizing: border-box;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(34, 211, 238, 0.3) rgba(3, 5, 10, 0.9);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg-void);
+      color: #e2e8f0;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .font-display { font-family: 'Space Grotesk', sans-serif; }
+    .font-mono-tech { font-family: 'JetBrains Mono', monospace; }
+
+    /* Deep Space Observatory Glassmorphism */
+    .obs-glass {
+      background: rgba(9, 14, 28, 0.68);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+
+    .obs-glass-accent {
+      background: linear-gradient(145deg, rgba(12, 20, 40, 0.78), rgba(18, 14, 38, 0.75));
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(34, 211, 238, 0.25);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.7), inset 0 0 24px rgba(34, 211, 238, 0.04);
+    }
+
+    .obs-card-hover {
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+    }
+    .obs-card-hover:hover {
+      transform: translateY(-4px);
+      border-color: rgba(34, 211, 238, 0.45);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.75), 0 0 20px rgba(34, 211, 238, 0.12);
+    }
+
+    #space-bg-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    #lab-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      touch-action: none;
+      cursor: grab;
+    }
+    #lab-canvas:active {
+      cursor: grabbing;
+    }
+
+    /* Custom Range Sliders */
+    input[type="range"].cosmic-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #818cf8 0%, #22d3ee 50%, #fbbf24 100%);
+      outline: none;
+      cursor: pointer;
+    }
+    input[type="range"].cosmic-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 3px solid #22d3ee;
+      box-shadow: 0 0 16px rgba(34, 211, 238, 0.9);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    input[type="range"].cosmic-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+    }
+
+    input[type="range"].lab-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.25);
+      outline: none;
+    }
+    input[type="range"].lab-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #22d3ee;
+      box-shadow: 0 0 10px rgba(34, 211, 238, 0.8);
+      cursor: pointer;
+    }
+
+    /* Animated Scale Orb */
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); opacity: 0.7; }
+      50% { transform: scale(1.04); opacity: 1; }
+      100% { transform: scale(0.95); opacity: 0.7; }
+    }
+    .scale-visual-ring {
+      animation: pulseRing 4.5s ease-in-out infinite;
+    }
+
+    /* Custom Scrollbar for Horizontal Timeline */
+    .timeline-scroll::-webkit-scrollbar {
+      height: 6px;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-cyan-500/30 selection:text-cyan-100">
+
+  <!-- NỀN VŨ TRỤ CANVAS ĐA LỚP -->
+  <canvas id="space-bg-canvas"></canvas>
+
+  <!-- LỚP GIAO DIỆN CHÍNH -->
+  <div class="relative z-10 min-h-screen flex flex-col">
+
+    <!-- 1. THANH ĐIỀU HƯỚNG & CÔNG CỤ ĐÀI QUAN SÁT -->
+    <header class="sticky top-0 z-40 obs-glass border-b border-slate-800/80 px-4 sm:px-6 py-3">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+        <!-- Thương hiệu -->
+        <a href="#top" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-cyan-500/20 to-indigo-500/20 border border-cyan-400/40 flex items-center justify-center shadow-lg shadow-cyan-500/10">
+            <i class="fa-solid fa-compass text-cyan-400 text-lg group-hover:rotate-45 transition-transform duration-500"></i>
+          </div>
+          <div>
+            <div class="font-display font-bold text-base sm:text-lg tracking-tight text-white flex items-center gap-2">
+              ATLAS VŨ TRỤ
+              <span class="hidden sm:inline-block text-[10px] font-mono-tech uppercase px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-300 border border-cyan-400/30">v2026.11</span>
+            </div>
+            <p class="text-[11px] text-slate-400">Toàn Bộ Nhận Thức Nhân Loại</p>
+          </div>
+        </a>
+
+        <!-- Liên kết phân khu -->
+        <nav class="hidden lg:flex items-center gap-5 text-xs font-medium text-slate-300">
+          <a href="#scale-section" class="hover:text-cyan-300 transition flex items-center gap-1.5"><i class="fa-solid fa-ruler-combined text-cyan-400"></i> Thước Quy Mô</a>
+          <a href="#lab-section" class="hover:text-cyan-300 transition flex items-center gap-1.5"><i class="fa-solid fa-atom text-amber-400"></i> Phòng Mô Phỏng</a>
+          <a href="#composition-section" class="hover:text-cyan-300 transition flex items-center gap-1.5"><i class="fa-solid fa-chart-pie text-indigo-400"></i> Thành Phần & Lịch Sử</a>
+          <a href="#encyclopedia-section" class="hover:text-cyan-300 transition flex items-center gap-1.5"><i class="fa-solid fa-book-atlas text-emerald-400"></i> Bách Khoa 6 Tầng</a>
+          <a href="#relativity-section" class="hover:text-cyan-300 transition flex items-center gap-1.5"><i class="fa-solid fa-clock-rotate-left text-rose-400"></i> Tương Đối Tính</a>
+        </nav>
+
+        <!-- Điều khiển Cảnh nền & Âm thanh Vũ trụ -->
+        <div class="flex items-center gap-2">
+          <!-- Bộ chuyển cảnh nền -->
+          <div class="hidden sm:flex items-center bg-slate-950/80 border border-slate-800 rounded-xl p-1 text-[11px]">
+            <button onclick="setBgScene('deep')" data-bg="deep" class="bg-scene-btn px-2.5 py-1 rounded-lg bg-cyan-500/20 text-cyan-300 font-medium transition">Vũ trụ sâu</button>
+            <button onclick="setBgScene('milkyway')" data-bg="milkyway" class="bg-scene-btn px-2.5 py-1 rounded-lg text-slate-400 hover:text-white transition">Ngân Hà</button>
+            <button onclick="setBgScene('horizon')" data-bg="horizon" class="bg-scene-btn px-2.5 py-1 rounded-lg text-slate-400 hover:text-white transition">Chân trời</button>
+          </div>
+
+          <!-- Âm thanh Không gian & Pulsar -->
+          <div class="relative flex items-center">
+            <button id="audio-btn" onclick="toggleAudioMode()" class="px-3 py-2 rounded-xl obs-glass hover:border-cyan-400/50 transition flex items-center gap-2 text-xs font-medium text-slate-300">
+              <i id="audio-icon" class="fa-solid fa-volume-xmark text-slate-400"></i>
+              <span id="audio-text" class="hidden md:inline">Âm thanh: Tắt</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- HERO & TÌM KIẾM TOÀN TRI -->
+    <section id="top" class="max-w-7xl w-full mx-auto px-4 sm:px-6 pt-8 pb-6">
+      <div class="obs-glass-accent rounded-3xl p-6 sm:p-10 relative overflow-hidden">
+        <div class="max-w-3xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-400/30 text-cyan-300 text-xs font-mono-tech mb-4">
+            <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
+            CƠ SỞ DỮ LIỆU THIÊN VĂN & VẬT LÝ VŨ TRỤ TƯƠNG TÁC
+          </div>
+          <h1 class="font-display text-3xl sm:text-5xl font-bold text-white leading-tight tracking-tight">
+            Bản Đồ Toàn Cảnh <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-indigo-300 to-amber-200">Nhận Thức Vũ Trụ</span>
+          </h1>
+          <p class="text-sm sm:text-base text-slate-300 mt-3 leading-relaxed">
+            Từ bọt lượng tử ở kích thước $10^{-35}\text{ m}$ đến siêu cấu trúc mạng lưới vũ trụ rộng $93\text{ tỷ năm ánh sáng}$. Khám phá ranh giới giữa những gì nhân loại đã kiểm chứng bằng thực nghiệm và những bí ẩn đang chờ lời giải.
+          </p>
+        </div>
+
+        <!-- Thanh Tìm Kiếm Toàn Tri & Bộ Lọc Nhanh -->
+        <div class="mt-6 grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+          <div class="md:col-span-6 relative">
+            <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-cyan-400 text-sm"></i>
+            <input type="text" id="global-search-input" oninput="handleGlobalSearch()" placeholder="Tìm kiếm: Lỗ đen, James Webb, Vật chất tối, Big Bang, Sao Thổ..." class="w-full pl-11 pr-4 py-3 rounded-2xl bg-slate-950/90 border border-slate-700/80 focus:border-cyan-400 text-sm text-white placeholder-slate-500 focus:outline-none transition">
+          </div>
+
+          <div class="md:col-span-3">
+            <select id="status-filter" onchange="handleGlobalSearch()" class="w-full px-3.5 py-3 rounded-2xl bg-slate-950/90 border border-slate-700/80 focus:border-cyan-400 text-xs sm:text-sm text-slate-200 focus:outline-none">
+              <option value="all">Trạng thái: Tất cả tri thức</option>
+              <option value="verified">✓ Đã kiểm chứng thực nghiệm</option>
+              <option value="hypothesis">? Giả thuyết / Đang nghiên cứu</option>
+            </select>
+          </div>
+
+          <div class="md:col-span-3">
+            <select id="layer-filter" onchange="handleGlobalSearch()" class="w-full px-3.5 py-3 rounded-2xl bg-slate-950/90 border border-slate-700/80 focus:border-cyan-400 text-xs sm:text-sm text-slate-200 focus:outline-none">
+              <option value="all">Tầng quy mô: Tất cả 6 tầng</option>
+              <option value="origin">1. Khởi nguyên & Cấu trúc vĩ mô</option>
+              <option value="composition">2. Thành phần vũ trụ</option>
+              <option value="galaxies">3. Thiên hà & Vòng đời sao</option>
+              <option value="solar">4. Hệ Mặt Trời & Ngoại hành tinh</option>
+              <option value="observatory">5. Công cụ quan sát & Tàu thăm dò</option>
+              <option value="frontier">6. Biên giới nhận thức</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Khung Kết Quả Tìm Kiếm Nhanh (Ẩn khi ô tìm kiếm trống và bộ lọc mặc định) -->
+        <div id="quick-search-results" class="hidden mt-4 pt-4 border-t border-slate-800">
+          <div class="flex items-center justify-between mb-3">
+            <span id="search-count-label" class="text-xs font-mono-tech text-cyan-300">Tìm thấy 0 kết quả</span>
+            <button onclick="resetSearch()" class="text-xs text-slate-400 hover:text-white underline">Xóa bộ lọc</button>
+          </div>
+          <div id="search-results-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 max-h-72 overflow-y-auto pr-1"></div>
+        </div>
+
+        <!-- Thống kê nhanh 4 chỉ số vũ trụ -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6 pt-6 border-t border-slate-800/80">
+          <div class="bg-slate-950/50 rounded-2xl p-3.5 border border-slate-800/80">
+            <div class="text-[11px] text-slate-400">Tuổi vũ trụ (Planck)</div>
+            <div class="font-mono-tech text-base sm:text-lg font-bold text-white mt-0.5">13,787 <span class="text-xs text-cyan-400 font-normal">tỷ năm</span></div>
+          </div>
+          <div class="bg-slate-950/50 rounded-2xl p-3.5 border border-slate-800/80">
+            <div class="text-[11px] text-slate-400">Đường kính quan sát được</div>
+            <div class="font-mono-tech text-base sm:text-lg font-bold text-white mt-0.5">93 <span class="text-xs text-indigo-400 font-normal">tỷ năm ánh sáng</span></div>
+          </div>
+          <div class="bg-slate-950/50 rounded-2xl p-3.5 border border-slate-800/80">
+            <div class="text-[11px] text-slate-400">Số thiên hà ước tính</div>
+            <div class="font-mono-tech text-base sm:text-lg font-bold text-white mt-0.5">~2 <span class="text-xs text-amber-400 font-normal">nghìn tỷ</span></div>
+          </div>
+          <div class="bg-slate-950/50 rounded-2xl p-3.5 border border-slate-800/80">
+            <div class="text-[11px] text-slate-400">Phần nhân loại đã hiểu rõ</div>
+            <div class="font-mono-tech text-base sm:text-lg font-bold text-emerald-400 mt-0.5">~5% <span class="text-xs text-slate-400 font-normal">(Vật chất thường)</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. THƯỚC ĐO QUY MÔ VŨ TRỤ TƯƠNG TÁC (COSMIC SCALE ZOOM SLIDER) -->
+    <section id="scale-section" class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-8">
+      <div class="obs-glass rounded-3xl p-6 sm:p-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+          <div>
+            <span class="text-xs font-mono-tech uppercase tracking-widest text-cyan-400">Thang đo logarit 62 bậc độ lớn</span>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">Thước Đo Quy Mô Vũ Trụ</h2>
+          </div>
+          <div class="flex flex-wrap gap-1.5" id="scale-presets">
+            <!-- Render nút nhảy nhanh các mốc -->
+          </div>
+        </div>
+
+        <!-- Thanh Trượt Logarit -->
+        <div class="bg-slate-950/70 border border-slate-800 rounded-2xl p-4 sm:p-5 mb-6">
+          <div class="flex justify-between text-[11px] font-mono-tech text-slate-400 mb-2">
+            <span>10⁻³⁵ m (Planck)</span>
+            <span class="hidden sm:inline">10⁰ m (Con người)</span>
+            <span class="hidden md:inline">10¹³ m (Hệ Mặt Trời)</span>
+            <span>8.8 × 10²⁶ m (Vũ trụ)</span>
+          </div>
+          <input type="range" id="cosmic-scale-slider" class="cosmic-slider" min="0" max="11" step="1" value="6" oninput="updateScaleView(this.value)">
+        </div>
+
+        <!-- Màn Hình Hiển Thị Vật Thể Đại Diện -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <!-- Khung Minh Họa Trực Quan -->
+          <div class="lg:col-span-5 bg-slate-950/80 border border-slate-800/90 rounded-2xl h-72 sm:h-80 relative overflow-hidden flex items-center justify-center p-6">
+            <div id="scale-grid-lines" class="absolute inset-0 opacity-20" style="background-image: radial-gradient(#22d3ee 1px, transparent 1px); background-size: 24px 24px;"></div>
+            <div id="scale-visual-container" class="relative z-10 flex flex-col items-center justify-center text-center">
+              <!-- Render hình học / SVG / ảnh minh họa theo bậc -->
+            </div>
+            <div class="absolute bottom-3 left-3 right-3 flex justify-between text-[11px] font-mono-tech text-slate-400 bg-black/50 px-3 py-1.5 rounded-lg border border-slate-800">
+              <span>Bậc: <strong id="scale-exponent-badge" class="text-cyan-300">10⁷ m</strong></span>
+              <span id="scale-domain-badge" class="text-indigo-300">Thiên văn học hành tinh</span>
+            </div>
+          </div>
+
+          <!-- Khung Giải Thích Khoa Học -->
+          <div class="lg:col-span-7 flex flex-col justify-between space-y-4">
+            <div>
+              <div class="flex flex-wrap items-center gap-2 mb-2">
+                <span id="scale-status-tag" class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">Đã kiểm chứng</span>
+                <span id="scale-light-time" class="text-xs font-mono-tech text-slate-400">Thời gian ánh sáng đi qua: 0,042 giây</span>
+              </div>
+              <h3 id="scale-title" class="font-display text-2xl sm:text-3xl font-bold text-white">Trái Đất (Earth)</h3>
+              <div id="scale-exact-size" class="font-mono-tech text-sm sm:text-base text-cyan-400 mt-1">Đường kính: 12.742 km (1,274 × 10⁷ m)</div>
+            </div>
+
+            <p id="scale-desc" class="text-sm text-slate-300 leading-relaxed">
+              Hành tinh đá lớn nhất trong nhóm hành tinh vòng trong của Hệ Mặt Trời và là thiên thể duy nhất được xác nhận có sự sống cùng đại dương nước lỏng ổn định trên bề mặt.
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+              <div class="bg-slate-950/60 border border-slate-800 rounded-xl p-3.5">
+                <div class="text-[11px] font-mono-tech text-amber-400 uppercase mb-1">So sánh tỷ lệ</div>
+                <p id="scale-comparison" class="text-xs text-slate-300 leading-relaxed">Lớn gấp ~10 triệu lần chiều cao con người, nhưng chỉ bằng 1/109 đường kính Mặt Trời.</p>
+              </div>
+              <div class="bg-slate-950/60 border border-slate-800 rounded-xl p-3.5">
+                <div class="text-[11px] font-mono-tech text-cyan-400 uppercase mb-1">Công cụ quan sát</div>
+                <p id="scale-instrument" class="text-xs text-slate-300 leading-relaxed">Vệ tinh viễn thám quỹ đạo, trạm địa chấn và quan trắc trực tiếp.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PHÒNG MÔ PHỎNG VẬT LÝ TƯƠNG TÁC (HỆ MẶT TRỜI 2.5D & HỐ ĐEN GARGANTUA) -->
+    <section id="lab-section" class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-8">
+      <div class="obs-glass rounded-3xl p-6 sm:p-8">
+        <!-- Header & Chuyển Chế Độ Lab -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+          <div>
+            <span class="text-xs font-mono-tech uppercase tracking-widest text-amber-400">Interactive Physics Canvas Lab</span>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">Phòng Mô Phỏng Thiên Văn Vật Lý</h2>
+          </div>
+
+          <div class="flex bg-slate-950/90 p-1.5 rounded-2xl border border-slate-800 self-start">
+            <button id="mode-solar-btn" onclick="switchLabMode('solar')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-display font-semibold bg-cyan-500 text-slate-950 transition flex items-center gap-2">
+              <i class="fa-solid fa-sun"></i> 1. Hệ Mặt Trời 2.5D
+            </button>
+            <button id="mode-bh-btn" onclick="switchLabMode('blackhole')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-display font-semibold text-slate-300 hover:text-white transition flex items-center gap-2">
+              <i class="fa-solid fa-circle-dot text-amber-400"></i> 2. Hố Đen & Bẻ Cong Ánh Sáng
+            </button>
+          </div>
+        </div>
+
+        <!-- Khung Mô Phỏng Chính + Bảng Điều Khiển -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          <!-- Cột Canvas (8 cột) -->
+          <div class="lg:col-span-8 bg-[#020409] border border-slate-800 rounded-2xl relative overflow-hidden h-[440px] sm:h-[530px]">
+            <div class="absolute top-3 left-3 z-20 pointer-events-none flex flex-col gap-1">
+              <div id="lab-hud-title" class="px-3 py-1 rounded-lg bg-black/65 border border-cyan-500/30 text-xs font-mono-tech text-cyan-300">
+                MÔ HÌNH HỆ MẶT TRỜI • GÓC NHÌN TOÀN CẢNH
+              </div>
+              <div id="lab-hud-hint" class="px-3 py-1 rounded-lg bg-black/50 text-[11px] text-slate-400">
+                Kéo để xoay/di chuyển • Cuộn hoặc chụm 2 ngón để thu phóng • Chạm hành tinh để xem chi tiết
+              </div>
+            </div>
+
+            <button id="lab-reset-btn" onclick="resetLabView()" class="absolute top-3 right-3 z-20 px-3 py-1.5 rounded-xl obs-glass hover:border-cyan-400 text-xs text-cyan-300 transition flex items-center gap-1.5">
+              <i class="fa-solid fa-rotate-left"></i> Đặt lại góc nhìn
+            </button>
+
+            <canvas id="lab-canvas"></canvas>
+
+            <!-- Thanh điều khiển nhanh dưới đáy Canvas cho Chế độ Hệ Mặt Trời -->
+            <div id="solar-bottom-controls" class="absolute bottom-3 left-3 right-3 z-20 obs-glass rounded-xl p-2.5 sm:px-4 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <button id="solar-play-btn" onclick="toggleSolarPlay()" class="px-3 py-1.5 rounded-lg bg-cyan-500/20 border border-cyan-400/40 text-cyan-300 text-xs font-mono-tech flex items-center gap-1.5">
+                  <i id="solar-play-icon" class="fa-solid fa-pause"></i> <span id="solar-play-text">TẠM DỪNG</span>
+                </button>
+                <div class="flex items-center bg-slate-950/80 rounded-lg p-1 border border-slate-800">
+                  <button onclick="setSolarSpeed(1)" data-sspeed="1" class="sspeed-btn px-2 py-0.5 rounded text-xs font-mono-tech bg-cyan-500 text-slate-950 font-bold">1x</button>
+                  <button onclick="setSolarSpeed(5)" data-sspeed="5" class="sspeed-btn px-2 py-0.5 rounded text-xs font-mono-tech text-slate-400 hover:text-white">5x</button>
+                  <button onclick="setSolarSpeed(25)" data-sspeed="25" class="sspeed-btn px-2 py-0.5 rounded text-xs font-mono-tech text-slate-400 hover:text-white">25x</button>
+                </div>
+              </div>
+              <div class="flex items-center gap-3 text-xs text-slate-300">
+                <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" checked onchange="solarLab.showOrbits = this.checked" class="accent-cyan-400"> Quỹ đạo</label>
+                <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" checked onchange="solarLab.showLabels = this.checked" class="accent-cyan-400"> Nhãn</label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cột Phải: Panel Thông Tin / Điều Khiển Tương Ứng Chế Độ (4 cột) -->
+          <div class="lg:col-span-4 bg-slate-950/70 border border-slate-800 rounded-2xl p-5 flex flex-col justify-between">
+            
+            <!-- PANEL A: HỒ SƠ HÀNH TINH (Khi ở chế độ Solar) -->
+            <div id="solar-side-panel" class="flex flex-col h-full justify-between">
+              <div>
+                <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-3">
+                  <span class="text-xs font-mono-tech text-cyan-400 uppercase">Chọn Thiên Thể</span>
+                  <span id="sp-type" class="text-[11px] px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-400/30">Ngôi Sao</span>
+                </div>
+
+                <!-- Chọn nhanh 9 thiên thể -->
+                <div id="solar-quick-pills" class="flex flex-wrap gap-1.5 mb-4"></div>
+
+                <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-4 mb-3">
+                  <h3 id="sp-name" class="font-display text-xl font-bold text-white">Mặt Trời</h3>
+                  <p id="sp-subtitle" class="text-xs font-mono-tech text-cyan-400 mb-2">THE SUN • SAO LÙN VÀNG (G2V)</p>
+                  <p id="sp-desc" class="text-xs text-slate-300 leading-relaxed">Chiếm 99,86% tổng khối lượng Hệ Mặt Trời, duy trì phản ứng tổng hợp hạt nhân hydro thành heli ở lõi 15 triệu °C.</p>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2 text-xs mb-3">
+                  <div class="bg-black/40 p-2.5 rounded-xl border border-slate-800/80">
+                    <span class="text-[10px] text-slate-400 block">Đường kính</span>
+                    <strong id="sp-diameter" class="font-mono-tech text-white">1.392.700 km</strong>
+                  </div>
+                  <div class="bg-black/40 p-2.5 rounded-xl border border-slate-800/80">
+                    <span class="text-[10px] text-slate-400 block">Nhiệt độ TB</span>
+                    <strong id="sp-temp" class="font-mono-tech text-white">5.500 °C</strong>
+                  </div>
+                  <div class="bg-black/40 p-2.5 rounded-xl border border-slate-800/80">
+                    <span class="text-[10px] text-slate-400 block">Chu kỳ quỹ đạo</span>
+                    <strong id="sp-orbit" class="font-mono-tech text-white">230 triệu năm</strong>
+                  </div>
+                  <div class="bg-black/40 p-2.5 rounded-xl border border-slate-800/80">
+                    <span class="text-[10px] text-slate-400 block">Khí quyển / Cấu tạo</span>
+                    <strong id="sp-atmo" class="font-mono-tech text-white">73% H, 25% He</strong>
+                  </div>
+                </div>
+              </div>
+
+              <div class="bg-cyan-950/30 border border-cyan-500/25 rounded-xl p-3 text-xs text-slate-300">
+                <strong class="text-cyan-300 font-mono-tech block mb-0.5"><i class="fa-solid fa-lightbulb text-amber-400 mr-1"></i> DỮ KIỆN ĐẶC BIỆT:</strong>
+                <span id="sp-fact">Ánh sáng mất 8 phút 20 giây để đi từ bề mặt Mặt Trời tới mắt bạn.</span>
+              </div>
+            </div>
+
+            <!-- PANEL B: ĐIỀU KHIỂN THẤU KÍNH HẤP DẪN HỐ ĐEN (Khi ở chế độ Black Hole) -->
+            <div id="bh-side-panel" class="hidden flex-col h-full justify-between space-y-4">
+              <div>
+                <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-3">
+                  <span class="text-xs font-mono-tech text-amber-400 uppercase">Thấu Kính Hấp Dẫn Tương Đối</span>
+                  <span class="text-[11px] px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 border border-purple-400/30">Kerr Black Hole</span>
+                </div>
+
+                <p class="text-xs text-slate-300 leading-relaxed mb-4">
+                  Lực hấp dẫn cực đại của hố đen uốn cong không-thời gian, khiến ánh sáng từ mặt sau của đĩa bồi tụ bị bẻ vòng lên phía trên và phía dưới chân trời sự kiện (hiệu ứng Gargantua).
+                </p>
+
+                <!-- Thanh trượt điều khiển Hố đen -->
+                <div class="space-y-3.5 bg-slate-900/70 p-3.5 rounded-xl border border-slate-800">
+                  <div>
+                    <div class="flex justify-between text-xs mb-1">
+                      <span class="text-slate-300">Khối lượng Hố đen ($M_\odot$)</span>
+                      <span id="bh-mass-val" class="font-mono-tech text-amber-300">4,3 triệu M☉</span>
+                    </div>
+                    <input type="range" class="lab-slider" min="25" max="75" value="46" oninput="updateBhParams('mass', this.value)">
+                  </div>
+
+                  <div>
+                    <div class="flex justify-between text-xs mb-1">
+                      <span class="text-slate-300">Tốc độ quay đĩa bồi tụ</span>
+                      <span id="bh-spin-val" class="font-mono-tech text-cyan-300">0,85 c</span>
+                    </div>
+                    <input type="range" class="lab-slider" min="1" max="20" value="9" oninput="updateBhParams('spin', this.value)">
+                  </div>
+
+                  <div>
+                    <div class="flex justify-between text-xs mb-1">
+                      <span class="text-slate-300">Góc nghiêng quan sát</span>
+                      <span id="bh-tilt-val" class="font-mono-tech text-indigo-300">16°</span>
+                    </div>
+                    <input type="range" class="lab-slider" min="5" max="42" value="16" oninput="updateBhParams('tilt', this.value)">
+                  </div>
+                </div>
+              </div>
+
+              <div class="space-y-2.5">
+                <button onclick="firePhotonBeams()" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-slate-950 font-display font-bold text-xs sm:text-sm shadow-lg shadow-amber-500/20 transition flex items-center justify-center gap-2">
+                  <i class="fa-solid fa-bolt"></i> Phóng Chùm Tia Photon Thử Nghiệm
+                </button>
+                <div class="bg-black/50 border border-slate-800 rounded-xl p-2.5 text-[11px] text-slate-400 leading-relaxed">
+                  <strong class="text-amber-300">Chú thích:</strong> Tia sáng đi quá gần <em>Vòng Photon</em> ($1,5 R_s$) sẽ bị bẻ cong mạnh hoặc bị nuốt chửng vĩnh viễn vào Chân trời sự kiện.
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. THÀNH PHẦN VŨ TRỤ & DÒNG THỜI GIAN 13,8 TỶ NĂM -->
+    <section id="composition-section" class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        <!-- Cột Trái: Biểu Đồ Thành Phần Vũ Trụ (5 cols) -->
+        <div class="lg:col-span-5 obs-glass rounded-3xl p-6 flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-mono-tech uppercase tracking-widest text-indigo-400">Dữ liệu vệ tinh Planck (ESA)</span>
+            <h2 class="font-display text-2xl font-bold text-white mt-1">Thành Phần Cấu Tạo Vũ Trụ</h2>
+            <p class="text-xs text-slate-400 mt-1">Nhấp vào từng phân vùng trên biểu đồ để xem bằng chứng quan sát và bí ẩn chưa giải đáp.</p>
+
+            <!-- Biểu đồ Donut SVG Tương tác -->
+            <div class="relative w-56 h-56 mx-auto my-6 flex items-center justify-center">
+              <svg viewBox="0 0 120 120" class="w-full h-full -rotate-90 overflow-visible">
+                <!-- Năng lượng tối: 68% -> dasharray: 68 * 2.513 = 170.9 -->
+                <circle id="arc-dark-energy" cx="60" cy="60" r="40" fill="transparent" stroke="#818cf8" stroke-width="18"
+                  stroke-dasharray="170.9 251.3" stroke-dashoffset="0"
+                  class="cursor-pointer transition-all duration-300 hover:opacity-90"
+                  onclick="selectCosmicComp('dark_energy')"/>
+                <!-- Vật chất tối: 27% -> dasharray: 27 * 2.513 = 67.85 -->
+                <circle id="arc-dark-matter" cx="60" cy="60" r="40" fill="transparent" stroke="#22d3ee" stroke-width="18"
+                  stroke-dasharray="67.85 251.3" stroke-dashoffset="-170.9"
+                  class="cursor-pointer transition-all duration-300 hover:opacity-90"
+                  onclick="selectCosmicComp('dark_matter')"/>
+                <!-- Vật chất thường: 5% -> dasharray: 5 * 2.513 = 12.56 -->
+                <circle id="arc-ordinary" cx="60" cy="60" r="40" fill="transparent" stroke="#fbbf24" stroke-width="18"
+                  stroke-dasharray="12.56 251.3" stroke-dashoffset="-238.75"
+                  class="cursor-pointer transition-all duration-300 hover:opacity-90"
+                  onclick="selectCosmicComp('ordinary')"/>
+              </svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-center text-center pointer-events-none">
+                <span id="comp-center-pct" class="font-mono-tech text-2xl font-bold text-indigo-300">68%</span>
+                <span id="comp-center-name" class="text-[11px] text-slate-300 max-w-[90px]">Năng lượng tối</span>
+              </div>
+            </div>
+
+            <!-- 3 Nút chọn nhanh thành phần -->
+            <div class="grid grid-cols-3 gap-2 mb-4">
+              <button onclick="selectCosmicComp('dark_energy')" id="comp-btn-dark_energy" class="p-2 rounded-xl bg-indigo-500/20 border border-indigo-400 text-center transition">
+                <div class="font-mono-tech text-sm font-bold text-indigo-300">68%</div>
+                <div class="text-[10px] text-slate-300">Năng lượng tối</div>
+              </button>
+              <button onclick="selectCosmicComp('dark_matter')" id="comp-btn-dark_matter" class="p-2 rounded-xl bg-slate-900/80 border border-slate-800 text-center hover:border-cyan-400/50 transition">
+                <div class="font-mono-tech text-sm font-bold text-cyan-300">27%</div>
+                <div class="text-[10px] text-slate-300">Vật chất tối</div>
+              </button>
+              <button onclick="selectCosmicComp('ordinary')" id="comp-btn-ordinary" class="p-2 rounded-xl bg-slate-900/80 border border-slate-800 text-center hover:border-amber-400/50 transition">
+                <div class="font-mono-tech text-sm font-bold text-amber-300">5%</div>
+                <div class="text-[10px] text-slate-300">Vật chất thường</div>
+              </button>
+            </div>
+          </div>
+
+          <div class="bg-slate-950/75 border border-slate-800 rounded-2xl p-4">
+            <div class="flex items-center justify-between mb-1.5">
+              <h4 id="comp-detail-title" class="font-display font-bold text-sm text-indigo-300">Năng Lượng Tối (Dark Energy)</h4>
+              <span id="comp-detail-status" class="text-[10px] px-2 py-0.5 rounded bg-rose-500/15 text-rose-300 border border-rose-400/30">Bản chất chưa rõ</span>
+            </div>
+            <p id="comp-detail-desc" class="text-xs text-slate-300 leading-relaxed mb-2">
+              Một dạng năng lượng bí ẩn thấm đẫm không gian, tạo ra áp suất âm khiến vũ trụ giãn nở ngày càng nhanh hơn thay vì chậm lại do lực hấp dẫn.
+            </p>
+            <div class="text-[11px] text-slate-400 border-t border-slate-800/80 pt-2">
+              <strong class="text-cyan-300">Bằng chứng:</strong> Quan sát siêu tân tinh loại Ia ở xa (1998) và bức xạ nền vi sóng vũ trụ (CMB).
+            </div>
+          </div>
+        </div>
+
+        <!-- Cột Phải: Dòng Thời Gian 13,8 Tỷ Năm & Tương Lai Vũ Trụ (7 cols) -->
+        <div class="lg:col-span-7 obs-glass rounded-3xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <div>
+                <span class="text-xs font-mono-tech uppercase tracking-widest text-amber-400">Biên Niên Sử Vũ Trụ</span>
+                <h2 class="font-display text-2xl font-bold text-white mt-1">Từ Vụ Nổ Lớn Đến Tương Lai Xa</h2>
+              </div>
+              <span class="text-xs font-mono-tech text-slate-400">Chọn mốc thời gian bên dưới</span>
+            </div>
+
+            <!-- Thanh Chọn Mốc Thời Gian Ngang -->
+            <div id="timeline-steps" class="flex gap-2 overflow-x-auto timeline-scroll pb-3 mb-5">
+              <!-- Render bằng JS -->
+            </div>
+
+            <!-- Nội Dung Chi Tiết Mốc Thời Gian -->
+            <div class="bg-slate-950/75 border border-slate-800 rounded-2xl p-5 sm:p-6">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <span id="tl-time-badge" class="px-3 py-1 rounded-lg bg-amber-500/15 border border-amber-400/30 font-mono-tech text-xs text-amber-300">t = 0 giây (13,8 tỷ năm trước)</span>
+                <span id="tl-temp-badge" class="font-mono-tech text-xs text-rose-400">Nhiệt độ: > 10³² K</span>
+              </div>
+
+              <h3 id="tl-title" class="font-display text-xl sm:text-2xl font-bold text-white mb-2">Vụ Nổ Lớn (Big Bang)</h3>
+              <p id="tl-desc" class="text-sm text-slate-300 leading-relaxed mb-4">
+                Không gian, thời gian, vật chất và năng lượng bắt đầu giãn nở từ một trạng thái có mật độ và nhiệt độ cực hạn. Big Bang không phải là một vụ nổ trong không gian có sẵn, mà là sự giãn nở của chính bản thân không gian.
+              </p>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-3 border-t border-slate-800/80">
+                <div>
+                  <span class="text-[11px] font-mono-tech text-cyan-400 uppercase block mb-1">Hiện tượng vật lý chủ đạo</span>
+                  <p id="tl-physics" class="text-xs text-slate-300">Bốn lực cơ bản hợp nhất ở kỷ nguyên Planck; không-thời gian bắt đầu hình thành.</p>
+                </div>
+                <div>
+                  <span class="text-[11px] font-mono-tech text-emerald-400 uppercase block mb-1">Dấu tích còn lại ngày nay</span>
+                  <p id="tl-evidence" class="text-xs text-slate-300">Sự dịch chuyển đỏ của các thiên hà (Định luật Hubble) và tỷ lệ nguyên tố nhẹ H/He.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3 Kịch Bản Tương Lai Vũ Trụ -->
+          <div class="mt-5 pt-4 border-t border-slate-800/80">
+            <div class="text-xs font-mono-tech text-slate-400 uppercase mb-2.5">3 Kịch bản số phận tương lai của vũ trụ (Giả thuyết vật lý):</div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+              <div class="bg-slate-950/60 border border-cyan-500/25 rounded-xl p-3">
+                <strong class="text-cyan-300 block mb-1"><i class="fa-solid fa-snowflake mr-1"></i> Big Freeze (Vụ Đóng Băng)</strong>
+                <p class="text-[11px] text-slate-400">Vũ trụ giãn nở mãi mãi, các ngôi sao tắt dần và đạt trạng thái chết nhiệt tối đa (khả năng cao nhất).</p>
+              </div>
+              <div class="bg-slate-950/60 border border-purple-500/25 rounded-xl p-3">
+                <strong class="text-purple-300 block mb-1"><i class="fa-solid fa-burst mr-1"></i> Big Rip (Vụ Xé Lớn)</strong>
+                <p class="text-[11px] text-slate-400">Nếu năng lượng tối mạnh lên theo thời gian, nó sẽ xé toạc thiên hà, hành tinh và cả nguyên tử.</p>
+              </div>
+              <div class="bg-slate-950/60 border border-amber-500/25 rounded-xl p-3">
+                <strong class="text-amber-300 block mb-1"><i class="fa-solid fa-compress mr-1"></i> Big Crunch (Vụ Co Lớn)</strong>
+                <p class="text-[11px] text-slate-400">Lực hấp dẫn thắng thế khiến vũ trụ ngừng giãn nở và sụp đổ ngược lại thành điểm kỳ dị.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 5. BÁCH KHOA TOÀN THƯ 6 TẦNG TRI THỨC & KÍNH VIỄN VỌNG -->
+    <section id="encyclopedia-section" class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+        <div>
+          <span class="text-xs font-mono-tech uppercase tracking-widest text-emerald-400">Kho Lưu Trữ Tri Thức Nhân Loại</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">Bách Khoa 6 Tầng Vũ Trụ & Đài Quan Sát</h2>
+        </div>
+
+        <!-- Tabs chọn 6 tầng tri thức -->
+        <div id="ency-category-tabs" class="flex flex-wrap gap-1.5">
+          <!-- Render bằng JS -->
+        </div>
+      </div>
+
+      <!-- Lưới thẻ bách khoa toàn thư -->
+      <div id="encyclopedia-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Render bằng JS -->
+      </div>
+    </section>
+
+    <!-- 6. PHÒNG THÍ NGHIỆM QUY ĐỔI LIÊN HÀNH TINH & DÃN NỞ THỜI GIAN TƯƠNG ĐỐI TÍNH -->
+    <section id="relativity-section" class="max-w-7xl w-full mx-auto px-4 sm:px-6 pt-8 pb-20">
+      <div class="obs-glass rounded-3xl p-6 sm:p-8">
+        <div class="mb-8 border-b border-slate-800 pb-5">
+          <span class="text-xs font-mono-tech uppercase tracking-widest text-rose-400">Vật Lý Thực Nghiệm & Tương Đối Tính</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">Trọng Lượng, Tuổi & Giãn Nở Thời Gian</h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <!-- Cột Trái: Máy tính Giãn Nở Thời Gian Einstein (5 cols) -->
+          <div class="lg:col-span-5 bg-gradient-to-b from-slate-900/90 to-indigo-950/40 border border-indigo-500/30 rounded-2xl p-5 sm:p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="font-display text-lg font-bold text-white flex items-center gap-2">
+                  <i class="fa-solid fa-clock text-cyan-400"></i> Giãn Nở Thời Gian Einstein
+                </h3>
+                <span class="text-[10px] font-mono-tech px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-300">Thuyết Tương Đối</span>
+              </div>
+              <p class="text-xs text-slate-300 leading-relaxed mb-4">
+                Theo Thuyết Tương đối Hẹp & Rộng, thời gian trôi chậm lại khi bạn di chuyển gần tốc độ ánh sáng ($c$) hoặc đứng gần trường hấp dẫn cực mạnh của hố đen.
+              </p>
+
+              <!-- Chọn chế độ tính tương đối -->
+              <div class="grid grid-cols-2 gap-2 bg-slate-950 p-1 rounded-xl border border-slate-800 mb-4">
+                <button id="rel-mode-vel" onclick="setRelativityMode('velocity')" class="py-1.5 px-2 rounded-lg text-xs font-medium bg-indigo-500 text-white transition">Vận tốc tàu vũ trụ</button>
+                <button id="rel-mode-grav" onclick="setRelativityMode('gravity')" class="py-1.5 px-2 rounded-lg text-xs font-medium text-slate-400 hover:text-white transition">Gần chân trời Hố đen</button>
+              </div>
+
+              <!-- Điều khiển Vận tốc -->
+              <div id="rel-vel-box" class="space-y-3 mb-5">
+                <div class="flex justify-between text-xs">
+                  <span class="text-slate-300">Tốc độ tàu (% tốc độ ánh sáng $c$):</span>
+                  <strong id="rel-vel-label" class="font-mono-tech text-cyan-300">86,6% c</strong>
+                </div>
+                <input type="range" id="rel-vel-slider" class="lab-slider" min="0" max="99.9" step="0.1" value="86.6" oninput="calcTimeDilation()">
+                <div class="text-[11px] font-mono-tech text-slate-400">Tương đương: <span id="rel-kms-label" class="text-white">259.620 km/giây</span></div>
+              </div>
+
+              <!-- Điều khiển Hấp dẫn Hố đen -->
+              <div id="rel-grav-box" class="hidden space-y-3 mb-5">
+                <div class="flex justify-between text-xs">
+                  <span class="text-slate-300">Khoảng cách tới tâm ($r / R_s$):</span>
+                  <strong id="rel-grav-label" class="font-mono-tech text-amber-300">1,25 Rₛ</strong>
+                </div>
+                <input type="range" id="rel-grav-slider" class="lab-slider" min="1.01" max="10" step="0.01" value="1.25" oninput="calcTimeDilation()">
+                <div class="text-[11px] font-mono-tech text-slate-400">$R_s$: Bán kính Schwarzschild (Chân trời sự kiện)</div>
+              </div>
+            </div>
+
+            <!-- Kết quả giãn nở thời gian -->
+            <div class="bg-slate-950/90 border border-cyan-500/30 rounded-2xl p-4 text-center">
+              <div class="text-xs text-slate-400 mb-1">Nếu bạn trải qua <strong class="text-white">1 năm</strong> trên tàu vũ trụ:</div>
+              <div class="font-mono-tech text-2xl sm:text-3xl font-bold text-cyan-300 my-1">
+                <span id="rel-earth-years">2,00</span> <span class="text-sm font-normal text-slate-300">năm trên Trái Đất</span>
+              </div>
+              <div class="text-[11px] font-mono-tech text-indigo-300">Hệ số giãn nở Lorentz ($\gamma$): <span id="rel-gamma-val">2,00x</span></div>
+            </div>
+          </div>
+
+          <!-- Cột Phải: Quy đổi Trọng Lượng & Tuổi trên 11 Thiên Thể (7 cols) -->
+          <div class="lg:col-span-7 flex flex-col justify-between">
+            <div class="flex flex-wrap items-center justify-between gap-4 bg-slate-950/70 border border-slate-800 rounded-2xl p-4 mb-4">
+              <div>
+                <h3 class="font-display text-base font-bold text-white">Quy Đổi Liên Hành Tinh</h3>
+                <p class="text-xs text-slate-400">8 Hành tinh + Mặt Trăng + Sao Diêm Vương + Sao Neutron</p>
+              </div>
+              <div class="flex items-center gap-3">
+                <div>
+                  <label class="block text-[10px] text-slate-400 uppercase">Cân nặng (kg)</label>
+                  <input type="number" id="calc-weight-input" value="60" min="1" max="5000" oninput="renderPlanetaryCalc()" class="w-24 px-2.5 py-1.5 rounded-xl bg-slate-900 border border-cyan-500/40 font-mono-tech text-sm text-white focus:outline-none">
+                </div>
+                <div>
+                  <label class="block text-[10px] text-slate-400 uppercase">Tuổi (năm)</label>
+                  <input type="number" id="calc-age-input" value="20" min="1" max="200" oninput="renderPlanetaryCalc()" class="w-24 px-2.5 py-1.5 rounded-xl bg-slate-900 border border-purple-500/40 font-mono-tech text-sm text-white focus:outline-none">
+                </div>
+              </div>
+            </div>
+
+            <div id="planetary-calc-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 max-h-[370px] overflow-y-auto pr-1">
+              <!-- Render bằng JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="mt-auto border-t border-slate-800/80 bg-slate-950/80 backdrop-blur-md py-6 px-4 text-xs text-slate-400">
+      <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+        <div class="flex items-center gap-2 font-display text-slate-200 font-semibold">
+          <i class="fa-solid fa-compass text-cyan-400"></i> ATLAS VŨ TRỤ — Toàn Bộ Nhận Thức Nhân Loại
+        </div>
+        <p class="text-center sm:text-right text-[11px]">
+          Dữ liệu thiên văn tham chiếu NASA, ESA, Planck & IAU • Hình ảnh thiên văn tích hợp dự phòng đồ họa vật lý thời gian thực.
+        </p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- MODAL ĐỌC SÂU BÁCH KHOA TOÀN THƯ -->
+  <div id="ency-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md" onclick="if(event.target === this) closeEncyModal()">
+    <div class="obs-glass-accent max-w-2xl w-full rounded-3xl overflow-hidden border border-cyan-400/35 shadow-2xl animate-[fadeIn_0.2s_ease-out]">
+      <!-- Khu vực hình ảnh thực tế + Fallback nghệ thuật -->
+      <div id="modal-image-wrapper" class="relative h-56 sm:h-64 w-full bg-slate-950 overflow-hidden flex items-center justify-center">
+        <img id="modal-img" src="" alt="" class="w-full h-full object-cover transition-opacity duration-500">
+        <div id="modal-img-fallback" class="hidden absolute inset-0 flex flex-col items-center justify-center p-6 text-center"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-[#090e1c] via-transparent to-black/40"></div>
+        <button onclick="closeEncyModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-black/60 hover:bg-rose-500/80 border border-slate-600 text-white flex items-center justify-center transition">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+        <div class="absolute bottom-3 left-6 right-6 flex flex-wrap items-center justify-between gap-2">
+          <span id="modal-category-badge" class="px-2.5 py-1 rounded-lg bg-cyan-500/20 border border-cyan-400/40 text-cyan-300 text-xs font-mono-tech">Tầng tri thức</span>
+          <span id="modal-status-badge" class="px-2.5 py-1 rounded-lg text-xs font-medium">Trạng thái</span>
+        </div>
+      </div>
+
+      <div class="p-6 max-h-[62vh] overflow-y-auto space-y-4">
+        <div>
+          <h3 id="modal-title" class="font-display text-2xl font-bold text-white">Tiêu đề mục từ</h3>
+          <p id="modal-subtitle" class="text-xs font-mono-tech text-slate-400 mt-0.5">Nguồn tham chiếu: NASA / ESA</p>
+        </div>
+
+        <p id="modal-overview" class="text-sm text-slate-200 leading-relaxed"></p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="bg-emerald-950/30 border border-emerald-500/30 rounded-2xl p-3.5">
+            <div class="text-xs font-mono-tech text-emerald-300 font-bold mb-1">
+              <i class="fa-solid fa-circle-check mr-1"></i> ĐÃ KIỂM CHỨNG THỰC NGHIỆM
+            </div>
+            <p id="modal-verified-text" class="text-xs text-slate-300 leading-relaxed"></p>
+          </div>
+          <div class="bg-amber-950/25 border border-amber-500/30 rounded-2xl p-3.5">
+            <div class="text-xs font-mono-tech text-amber-300 font-bold mb-1">
+              <i class="fa-solid fa-flask mr-1"></i> GIẢ THUYẾT / CÂU HỎI MỞ
+            </div>
+            <p id="modal-hypothesis-text" class="text-xs text-slate-300 leading-relaxed"></p>
+          </div>
+        </div>
+
+        <div id="modal-specs" class="bg-slate-950/80 border border-slate-800 rounded-xl p-3.5 flex flex-wrap gap-4 text-xs font-mono-tech text-cyan-300"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. CƠ SỞ DỮ LIỆU KHOA HỌC TOÀN DIỆN (TIẾNG VIỆT)
+    // =========================================================================
+
+    // Dữ liệu 12 bậc quy mô từ Planck đến Vũ trụ quan sát được
+    const COSMIC_SCALES = [
+      {
+        exp: '10⁻³⁵ m',
+        title: 'Chiều Dài Planck & Bọt Lượng Tử',
+        exactSize: '1,616 × 10⁻³⁵ mét',
+        domain: 'Hấp dẫn lượng tử',
+        status: 'Giả thuyết lý thuyết',
+        statusClass: 'bg-amber-500/15 text-amber-300 border-amber-400/30',
+        lightTime: '5,39 × 10⁻⁴⁴ giây (Thời gian Planck)',
+        desc: 'Giới hạn quy mô nhỏ nhất có ý nghĩa vật lý trong các lý thuyết hiện đại. Ở kích thước này, cấu trúc trơn tru của không-thời gian được cho là sục sôi thành "bọt lượng tử" (quantum foam).',
+        comparison: 'Nhỏ hơn hạt proton khoảng 100 tỷ tỷ (10²⁰) lần. Nếu proton to bằng cả Trái Đất, chiều dài Planck vẫn nhỏ hơn một nguyên tử.',
+        instrument: 'Vượt xa giới hạn máy gia tốc hiện nay; nghiên cứu qua vật lý lý thuyết.',
+        visualType: 'quantum'
+      },
+      {
+        exp: '10⁻¹⁵ m',
+        title: 'Hạt Nhân Nguyên Tử (Proton)',
+        exactSize: '0,84 × 10⁻¹⁵ mét (0,84 femtomet)',
+        domain: 'Vật lý hạt nhân',
+        status: 'Đã kiểm chứng',
+        statusClass: 'bg-emerald-500/15 text-emerald-300 border-emerald-400/30',
+        lightTime: '2,8 × 10⁻²⁴ giây',
+        desc: 'Lõi đặc nằm ở tâm nguyên tử, cấu tạo từ 3 hạt quark liên kết chặt chẽ bởi các gluon thông qua tương tác hạt nhân mạnh.',
+        comparison: 'Nhỏ hơn toàn bộ nguyên tử hydro khoảng 100.000 lần nhưng chiếm tới 99,95% khối lượng của nguyên tử.',
+        instrument: 'Máy gia tốc hạt lớn LHC (CERN) và tán xạ electron năng lượng cao.',
+        visualType: 'proton'
+      },
+      {
+        exp: '10⁻¹⁰ m',
+        title: 'Nguyên Tử Hydro (Atomic Scale)',
+        exactSize: '1,06 × 10⁻¹⁰ mét (1,06 Ångström)',
+        domain: 'Vật lý nguyên tử',
+        status: 'Đã kiểm chứng',
+        statusClass: 'bg-emerald-500/15 text-emerald-300 border-emerald-400/30',
+        lightTime: '3,5 × 10⁻¹⁹ giây',
+        desc: 'Nguyên tố phổ biến nhất vũ trụ (chiếm ~75% khối lượng vật chất thường), gồm một proton và một đám mây xác suất electron bao quanh.',
+        comparison: 'Cần xếp khoảng 10 triệu nguyên tử hydro thẳng hàng mới đạt độ dày 1 milimét.',
+        instrument: 'Kính hiển vi quét đường hầm (STM) và quang phổ nguyên tử.',
+        visualType: 'atom'
+      },
+      {
+        exp: '10⁻⁸ m',
+        title: 'Chuỗi Xoắn Kép DNA',
+        exactSize: '2,0 × 10⁻⁹ mét (đường kính)',
+        domain: 'Sinh học phân tử',
+        status: 'Đã kiểm chứng',
+        statusClass: 'bg-emerald-500/15 text-emerald-300 border-emerald-400/30',
+        lightTime: '6,7 × 10⁻¹⁸ giây',
+        desc: 'Phân tử lưu trữ mã di truyền của mọi sinh vật sống được biết đến trên Trái Đất, được tổng hợp từ các nguyên tố carbon, nitơ, oxy, hydro và phốt pho sinh ra từ lòng các ngôi sao.',
+        comparison: 'Rộng gấp ~20 lần một nguyên tử nhưng nhỏ hơn sợi tóc người khoảng 40.000 lần.',
+        instrument: 'Nhiễu xạ tia X và kính hiển vi điện tử lạnh (Cryo-EM).',
+        visualType: 'dna'
+      },
+      {
+        exp: '10⁰ m',
+        title: 'Con Người (Người Quan Sát)',
+        exactSize: '1,7 × 10⁰ mét (~1,7 mét)',
+        domain: 'Thang đo vĩ mô',
+        status: 'Đã kiểm chứng',
+        statusClass: 'bg-emerald-500/15 text-emerald-300 border-emerald-400/30',
+        lightTime: '5,7 nano-giây',
+        desc: 'Điểm tựa trung tâm trong thang đo logarit của vũ trụ: con người đứng gần như chính giữa chiều dài Planck (10⁻³⁵ m) và kích thước vũ trụ quan sát được (10²⁷ m).',
+        comparison: 'Cơ thể bạn chứa khoảng 7 × 10²⁷ nguyên tử được rèn đúc trong các thế hệ sao cổ đại.',
+        instrument: 'Giác quan trực tiếp của sinh vật có ý thức.',
+        visualType: 'human'
+      },
+      {
+        exp: '10⁴ m',
+        title: 'Đỉnh Everest & Sao Neutron',
+        exactSize: '8,849 × 10³ m (Everest) | ~2 × 10⁴ m (Sao Neutron)',
+        domain: 'Địa vật lý & Vật lý sao đặc',
+        status: 'Đã kiểm chứng',
+        statusClass: 'bg-emerald-500/15 text-emerald-300 border-emerald-400/30',
+        lightTime: '0,06 mili-giây',
+        desc: 'Một ngôi sao neutron có đường kính chỉ khoảng 20 km (tương đương một thành phố lớn) nhưng lại nén khối lượng nặng hơn cả Mặt Trời vào bên trong.',
+        comparison: 'Một thìa cà phê vật chất sao neutron nặng tới hơn 1 tỷ tấn — tương đương toàn bộ dãy núi Everest.',
+        instrument: 'Kính thiên văn vô tuyến (đo xung Pulsar) và đài quan sát sóng hấp dẫn LIGO.',
+        visualType: 'neutron'
+      },
+      {
+        exp: '10⁷ m',
+        title: 'Trái Đất (Earth)',
+        exactSize: '1,274 × 10⁷ mét (12.742 km)',
+        domain: 'Khoa học hành tinh',
+        status: 'Đã kiểm chứng',
+        statusClass: 'bg-emerald-500/15 text-emerald-300 border-emerald-400/30',
+        lightTime: '0,042 giây',
+        desc: 'Hành tinh đá lớn nhất trong nhóm hành tinh vòng trong của Hệ Mặt Trời và là thiên thể duy nhất được xác nhận có sinh quyển đa dạng và đại dương nước lỏng.',
+        comparison: 'Lớn gấp ~7,5 triệu lần chiều cao con người, nhưng chỉ bằng 1/109 đường kính Mặt Trời.',
+        instrument: 'Vệ tinh quỹ đạo, trạm địa chấn và quan trắc không gian.',
+        visualType: 'earth'
+      },
+      {
+        exp: '10⁹ m',
+        title: 'Mặt Trời (The Sun)',
+        exactSize: '1,392 × 10⁹ mét (1.392.700 km)',
+        domain: 'Vật lý thiên văn sao',
+        status: 'Đã kiểm chứng',
+        statusClass: 'bg-emerald-500/15 text-emerald-300 border-emerald-400/30',
+        lightTime: '4,64 giây',
+        desc: 'Ngôi sao lùn vàng loại G2V ở trung tâm Hệ Mặt Trời, cung cấp bức xạ ánh sáng và nhiệt năng duy trì sự sống trên Trái Đất suốt 4,6 tỷ năm qua.',
+        comparison: 'Có thể chứa gọn 1,3 triệu Trái Đất bên trong thể tích của Mặt Trời.',
+        instrument: 'Tàu thăm dò Parker Solar Probe, SDO và kính thiên văn mặt trời.',
+        visualType: 'sun'
+      },
+      {
+        exp: '10¹³ m',
+        title: 'Hệ Mặt Trời (Quỹ đạo Sao Hải Vương)',
+        exactSize: '9,0 × 10¹² mét (~60 Đơn vị thiên văn AU)',
+        domain: 'Cơ học thiên thể',
+        status: 'Đã kiểm chứng',
+        statusClass: 'bg-emerald-500/15 text-emerald-300 border-emerald-400/30',
+        lightTime: '8,3 giờ ánh sáng',
+        desc: 'Toàn bộ vùng không gian chịu sự chi phối hấp dẫn trực tiếp của Mặt Trời, bao gồm 8 hành tinh, vành đai tiểu hành tinh, vành đai Kuiper và đám mây Oort bao quanh.',
+        comparison: 'Tàu Voyager 1 phóng năm 1977 mất tới 35 năm bay với tốc độ 17 km/s mới vượt qua ranh giới nhật quyển.',
+        instrument: 'Tàu thám hiểm Voyager 1 & 2, New Horizons, Cassini, Juno.',
+        visualType: 'solar_system'
+      },
+      {
+        exp: '10²¹ m',
+        title: 'Thiên Hà Dải Ngân Hà (Milky Way)',
+        exactSize: '1,0 × 10²¹ mét (~105.700 năm ánh sáng)',
+        domain: 'Thiên hà học',
+        status: 'Đã kiểm chứng',
+        statusClass: 'bg-emerald-500/15 text-emerald-300 border-emerald-400/30',
+        lightTime: '105.700 năm ánh sáng',
+        desc: 'Thiên hà xoắn ốc có thanh ngang chứa từ 100 đến 400 tỷ ngôi sao, cùng một lỗ đen siêu khối lượng Sagittarius A* ở vùng lõi trung tâm.',
+        comparison: 'Hệ Mặt Trời mất khoảng 230 triệu năm để hoàn thành một vòng quay quanh tâm Dải Ngân Hà.',
+        instrument: 'Vệ tinh Gaia (lập bản đồ 3D gần 2 tỷ sao), kính viễn vọng Spitzer & Webb.',
+        visualType: 'galaxy'
+      },
+      {
+        exp: '10²⁴ m',
+        title: 'Siêu Cụm Thiên Hà Laniakea',
+        exactSize: '4,9 × 10²⁴ mét (~520 triệu năm ánh sáng)',
+        domain: 'Cấu trúc quy mô lớn',
+        status: 'Đã kiểm chứng',
+        statusClass: 'bg-emerald-500/15 text-emerald-300 border-emerald-400/30',
+        lightTime: '520 triệu năm ánh sáng',
+        desc: 'Ngôi nhà thiên hà khổng lồ của Dải Ngân Hà, chứa khoảng 100.000 thiên hà cùng chuyển động hướng về vùng hút hấp dẫn trung tâm mang tên Great Attractor.',
+        comparison: 'Lớn gấp ~5.000 lần đường kính của toàn bộ Dải Ngân Hà.',
+        instrument: 'Khảo sát dịch chuyển đỏ thiên hà (Sloan Digital Sky Survey).',
+        visualType: 'supercluster'
+      },
+      {
+        exp: '8,8 × 10²⁶ m',
+        title: 'Vũ Trụ Quan Sát Được (Observable Universe)',
+        exactSize: '8,8 × 10²⁶ mét (93 tỷ năm ánh sáng)',
+        domain: 'Vũ trụ học quan sát',
+        status: 'Giới hạn chân trời ánh sáng',
+        statusClass: 'bg-cyan-500/15 text-cyan-300 border-cyan-400/30',
+        lightTime: '93 tỷ năm ánh sáng',
+        desc: 'Giới hạn tối đa mà ánh sáng hoặc tín hiệu vật lý có đủ thời gian (13,8 tỷ năm cộng với sự giãn nở không gian) để truyền tới Trái Đất kể từ Vụ Nổ Lớn.',
+        comparison: 'Chứa khoảng 2 nghìn tỷ thiên hà. Phần vũ trụ nằm ngoài chân trời này có thể lớn hơn nhiều lần hoặc vô hạn.',
+        instrument: 'Vệ tinh Planck (CMB), Kính viễn vọng James Webb, Euclid.',
+        visualType: 'universe'
+      }
+    ];
+
+    // Dữ liệu 9 thiên thể cho Phòng Mô Phỏng Hệ Mặt Trời 2.5D
+    const SOLAR_OBJECTS = [
+      {
+        id: 'sun', name: 'Mặt Trời', en: 'THE SUN • SAO LÙN VÀNG', type: 'Ngôi Sao Trung Tâm',
+        desc: 'Chiếm 99,86% tổng khối lượng Hệ Mặt Trời, duy trì phản ứng tổng hợp hạt nhân hydro thành heli ở lõi 15 triệu °C.',
+        diameter: '1.392.700 km', temp: '5.500 °C', orbit: '230 triệu năm', atmo: '73% H, 25% He',
+        fact: 'Ánh sáng mất 8 phút 20 giây để đi từ bề mặt Mặt Trời tới mắt bạn.',
+        r: 25, dist: 0, speed: 0, color: '#fbbf24', coreColor: '#fef08a', darkColor: '#b45309'
+      },
+      {
+        id: 'mercury', name: 'Sao Thủy', en: 'MERCURY • HÀNH TINH ĐÁ', type: 'Hành Tinh Vòng Trong',
+        desc: 'Hành tinh nhỏ nhất và gần Mặt Trời nhất, bề mặt chi chít hố va chạm thiên thạch giống Mặt Trăng.',
+        diameter: '4.879 km', temp: '-180°C → 430°C', orbit: '88 ngày', atmo: 'Không khí quyển',
+        fact: 'Một ngày mặt trời trên Sao Thủy (từ bình minh này tới bình minh sau) dài tới 176 ngày Trái Đất.',
+        r: 4.5, dist: 54, speed: 0.041, color: '#a8a29e', coreColor: '#e7e5e4', darkColor: '#292524'
+      },
+      {
+        id: 'venus', name: 'Sao Kim', en: 'VENUS • HÀNH TINH ĐÁ', type: 'Hành Tinh Vòng Trong',
+        desc: 'Bầu khí quyển CO₂ dày đặc cùng mây axit sunfuric tạo hiệu ứng nhà kính cực đoan khiến bề mặt nóng chảy chì.',
+        diameter: '12.104 km', temp: '465 °C', orbit: '225 ngày', atmo: '96,5% CO₂',
+        fact: 'Sao Kim tự quay ngược chiều kim đồng hồ nên Mặt Trời mọc ở hướng Tây và lặn ở hướng Đông.',
+        r: 6.8, dist: 80, speed: 0.016, color: '#fde047', coreColor: '#fef9c3', darkColor: '#713f12'
+      },
+      {
+        id: 'earth', name: 'Trái Đất', en: 'EARTH • HÀNH TINH XANH', type: 'Hành Tinh Vòng Trong',
+        desc: 'Hành tinh duy nhất có 71% bề mặt là đại dương nước lỏng, kiến tạo mảng hoạt động và từ trường bảo vệ sự sống.',
+        diameter: '12.742 km', temp: '15 °C', orbit: '365,25 ngày', atmo: '78% N₂, 21% O₂',
+        fact: 'Trái Đất đang lao quanh Mặt Trời với vận tốc 107.000 km/h (29,78 km/giây).',
+        r: 7.4, dist: 112, speed: 0.01, color: '#38bdf8', coreColor: '#bae6fd', darkColor: '#0c4a6e', hasMoon: true
+      },
+      {
+        id: 'mars', name: 'Sao Hỏa', en: 'MARS • HÀNH TINH ĐỎ', type: 'Hành Tinh Vòng Trong',
+        desc: 'Màu đỏ đặc trưng do bụi oxit sắt (gỉ sắt) phủ khắp bề mặt, có hai chỏm băng ở hai cực và dấu vết sông cổ đại.',
+        diameter: '6.779 km', temp: '-63 °C', orbit: '687 ngày', atmo: '95% CO₂ (mỏng)',
+        fact: 'Sở hữu núi lửa Olympus Mons cao 21,9 km — gấp 2,5 lần đỉnh Everest.',
+        r: 5.5, dist: 145, speed: 0.0053, color: '#f97316', coreColor: '#fed7aa', darkColor: '#7c2d12'
+      },
+      {
+        id: 'jupiter', name: 'Sao Mộc', en: 'JUPITER • KHỔNG LỒ KHÍ', type: 'Hành Tinh Vòng Ngoài',
+        desc: 'Hành tinh lớn nhất Hệ Mặt Trời với các dải mây amoniac sọc ngang và cơn bão Vết Đỏ Lớn tồn tại hàng thế kỷ.',
+        diameter: '139.820 km', temp: '-110 °C', orbit: '11,86 năm', atmo: '90% H₂, 10% He',
+        fact: 'Vệ tinh Europa của Sao Mộc ẩn chứa đại dương nước lỏng dưới lớp vỏ băng dày có thể có sự sống.',
+        r: 15, dist: 194, speed: 0.00084, color: '#fb923c', coreColor: '#ffedd5', darkColor: '#7c2d12', banded: true
+      },
+      {
+        id: 'saturn', name: 'Sao Thổ', en: 'SATURN • VIÊN NGỌC VÀNH ĐAI', type: 'Hành Tinh Vòng Ngoài',
+        desc: 'Nổi tiếng với hệ thống vành đai đồng tâm rộng hơn 280.000 km cấu tạo từ hàng tỷ mảnh băng và đá.',
+        diameter: '116.460 km', temp: '-140 °C', orbit: '29,45 năm', atmo: '96% H₂, 3% He',
+        fact: 'Sao Thổ có mật độ trung bình nhẹ hơn nước (0,687 g/cm³) và có tới 146 vệ tinh tự nhiên.',
+        r: 12.2, dist: 248, speed: 0.00034, color: '#facc15', coreColor: '#fef08a', darkColor: '#713f12', hasRing: true
+      },
+      {
+        id: 'uranus', name: 'Sao Thiên Vương', en: 'URANUS • KHỔNG LỒ BĂNG', type: 'Hành Tinh Vòng Ngoài',
+        desc: 'Khí metan trong tầng cao khí quyển hấp thụ ánh sáng đỏ, tạo nên sắc xanh ngọc bích dịu mắt.',
+        diameter: '50.724 km', temp: '-195 °C', orbit: '84 năm', atmo: 'H₂, He, 2,3% CH₄',
+        fact: 'Trục tự quay nghiêng 97,7° khiến mỗi cực của hành tinh này có 42 năm liên tục ban ngày và 42 năm ban đêm.',
+        r: 9.2, dist: 298, speed: 0.00012, color: '#2dd4bf', coreColor: '#ccfbf1', darkColor: '#115e59'
+      },
+      {
+        id: 'neptune', name: 'Sao Hải Vương', en: 'NEPTUNE • KHỔNG LỒ BĂNG', type: 'Hành Tinh Vòng Ngoài',
+        desc: 'Hành tinh xa Mặt Trời nhất, được phát hiện lần đầu nhờ tính toán toán học trước khi nhìn thấy qua kính thiên văn.',
+        diameter: '49.244 km', temp: '-200 °C', orbit: '164,8 năm', atmo: 'H₂, He, CH₄',
+        fact: 'Cơn gió tại Sao Hải Vương đạt vận tốc kỷ lục 2.100 km/h — nhanh gấp gần 2 lần tốc độ âm thanh.',
+        r: 8.8, dist: 342, speed: 0.00006, color: '#3b82f6', coreColor: '#bfdbfe', darkColor: '#1e3a8a'
+      }
+    ];
+
+    // Dữ liệu Dòng thời gian 13,8 tỷ năm
+    const COSMIC_TIMELINE = [
+      {
+        step: 't = 0',
+        label: 'Vụ Nổ Lớn',
+        time: 't = 0 giây (13,787 tỷ năm trước)',
+        temp: 'Nhiệt độ: > 10³² K',
+        title: 'Vụ Nổ Lớn (Big Bang)',
+        desc: 'Không gian, thời gian, vật chất và năng lượng bắt đầu giãn nở từ một trạng thái có mật độ và nhiệt độ cực hạn. Big Bang không phải là một vụ nổ trong không gian có sẵn, mà là sự giãn nở của chính không gian.',
+        physics: 'Bốn lực cơ bản hợp nhất ở kỷ nguyên Planck; không-thời gian bắt đầu hình thành.',
+        evidence: 'Sự dịch chuyển đỏ của các thiên hà (Định luật Hubble) và tỷ lệ nguyên tố nhẹ H/He.'
+      },
+      {
+        step: '10⁻³⁶ s',
+        label: 'Lạm phát Vũ trụ',
+        time: 't = 10⁻³⁶ đến 10⁻³² giây',
+        temp: 'Nhiệt độ: ~10²⁷ K',
+        title: 'Kỷ Nguyên Lạm Phát (Cosmic Inflation)',
+        desc: 'Vũ trụ giãn nở theo cấp số nhân nhanh hơn tốc độ ánh sáng, tăng kích thước lên ít nhất 10²⁶ lần chỉ trong một phần nhỏ của giây, san phẳng hình học không gian và khuếch đại các thăng giáng lượng tử thành hạt giống tạo thiên hà.',
+        physics: 'Trường vô hướng Inflaton giải phóng năng lượng tạo ra biển hạt cơ bản.',
+        evidence: 'Tính đồng nhất nhiệt độ đáng kinh ngạc của bức xạ nền CMB trên toàn bầu trời.'
+      },
+      {
+        step: '380.000 năm',
+        label: 'Bức xạ nền CMB',
+        time: '380.000 năm sau Big Bang',
+        temp: 'Nhiệt độ: ~3.000 K (nay còn 2,725 K)',
+        title: 'Tái Kết Hợp & Bức Xạ Nền Vi Sóng (CMB)',
+        desc: 'Vũ trụ nguội đủ để các electron kết hợp với hạt nhân tạo thành nguyên tử trung hòa đầu tiên. Ánh sáng lần đầu tiên thoát khỏi màn sương plasma đặc quánh và truyền tự do khắp vũ trụ.',
+        physics: 'Chuyển pha từ plasma ion hóa sang khí hydro và heli trung hòa.',
+        evidence: 'Bản đồ bức xạ nền vi sóng vũ trụ thu được từ vệ tinh COBE, WMAP và Planck.'
+      },
+      {
+        step: '200 triệu năm',
+        label: 'Những Ngôi Sao Đầu Tiên',
+        time: '150 – 250 triệu năm sau Big Bang',
+        temp: 'Kết thúc Kỷ nguyên Tối',
+        title: 'Bình Minh Vũ Trụ & Sao Thế Hệ III',
+        desc: 'Dưới tác dụng hấp dẫn của vật chất tối, các đám mây khí hydro khổng lồ sụp đổ, thắp sáng những ngôi sao đầu tiên (nặng gấp hàng trăm lần Mặt Trời) và tái ion hóa toàn bộ vũ trụ.',
+        physics: 'Phản ứng nhiệt hạch đầu tiên tổng hợp carbon, oxy và sắt trong lõi sao.',
+        evidence: 'Kính viễn vọng James Webb phát hiện các thiên hà siêu xa ở dịch chuyển đỏ z > 13.'
+      },
+      {
+        step: '9,2 tỷ năm',
+        label: 'Hình Thành Trái Đất',
+        time: '4,54 tỷ năm trước',
+        temp: 'Đĩa tiền hành tinh Mặt Trời',
+        title: 'Sự Ra Đời Của Hệ Mặt Trời & Trái Đất',
+        desc: 'Một đám mây phân tử giàu nguyên tố nặng (tàn dư từ các vụ nổ siêu tân tinh trước đó) sụp đổ tạo nên Mặt Trời và đĩa tiền hành tinh, bồi tụ thành Trái Đất và 7 hành tinh anh em.',
+        physics: 'Bồi tụ hấp dẫn, phân dị lõi sắt-niken và va chạm hình thành Mặt Trăng.',
+        evidence: 'Định tuổi đồng vị phóng xạ thiên thạch và đá cổ nhất trên Trái Đất & Mặt Trăng.'
+      },
+      {
+        step: '13,8 tỷ năm',
+        label: 'Hiện Tại & Ý Thức',
+        time: 'Kỷ nguyên Hiện tại (Hôm nay)',
+        temp: 'Nhiệt độ nền vũ trụ: 2,725 K',
+        title: 'Kỷ Nguyên Nhân Loại Quan Sát Vũ Trụ',
+        desc: 'Vũ trụ đang giãn nở gia tốc dưới tác động của năng lượng tối. Trên một hành tinh nhỏ quay quanh ngôi sao bình thường ở rìa Dải Ngân Hà, vật chất đã tiến hóa thành bộ não có ý thức để tự nhận thức chính vũ trụ.',
+        physics: 'Giãn nở gia tốc chi phối bởi hằng số vũ trụ học Λ (Năng lượng tối).',
+        evidence: 'Toàn bộ hệ thống kính thiên văn mặt đất, không gian và máy dò sóng hấp dẫn.'
+      }
+    ];
+
+    // Dữ liệu Bách Khoa Toàn Thư 6 Tầng Tri Thức & Kính Viễn Vọng
+    const ENCYCLOPEDIA_ITEMS = [
+      {
+        id: 'big-bang',
+        layer: 'origin',
+        layerName: '1. Khởi nguyên & Cấu trúc vĩ mô',
+        status: 'verified',
+        title: 'Vụ Nổ Lớn & Sự Giãn Nở Vũ Trụ',
+        subtitle: 'Mô hình Chuẩn Vũ trụ học (ΛCDM)',
+        img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/CMB_Timeline300_no_WMAP.jpg/800px-CMB_Timeline300_no_WMAP.jpg',
+        fallbackBg: 'linear-gradient(135deg, #1e1b4b, #0f172a, #4c1d95)',
+        fallbackIcon: 'fa-burst',
+        overview: 'Mô tả sự tiến hóa của vũ trụ từ trạng thái nóng đặc ban đầu cách đây 13,787 tỷ năm cho đến mạng lưới các cụm thiên hà ngày nay.',
+        verified: 'Định luật Hubble-Lemaître (thiên hà lùi xa tỷ lệ thuận khoảng cách), bức xạ nền vi sóng CMB đồng nhất 2,725 K và tỷ lệ nguyên tố nhẹ Hydro (75%), Heli (24%).',
+        hypothesis: 'Bản chất chính xác của kỳ nguyên lạm phát (Inflation) và điều gì xảy ra tại thời điểm t = 0 (điểm kỳ dị lượng tử).',
+        specs: ['Tuổi: 13,787 tỷ năm', 'Hằng số Hubble: ~67,4 – 73 km/s/Mpc', 'Hình học: Phẳng (Ω ≈ 1,00)']
+      },
+      {
+        id: 'cosmic-web',
+        layer: 'origin',
+        layerName: '1. Khởi nguyên & Cấu trúc vĩ mô',
+        status: 'verified',
+        title: 'Mạng Lưới Vũ Trụ (Cosmic Web)',
+        subtitle: 'Cấu trúc quy mô lớn nhất của vật chất',
+        img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Millennium_Simulation_-_Large-scale_structure_of_the_universe.jpg/800px-Millennium_Simulation_-_Large-scale_structure_of_the_universe.jpg',
+        fallbackBg: 'linear-gradient(135deg, #090d16, #1e293b, #0e7490)',
+        fallbackIcon: 'fa-diagram-project',
+        overview: 'Ở quy mô hàng trăm triệu năm ánh sáng, các thiên hà không phân bố ngẫu nhiên mà kết nối thành các sợi tơ vật chất (filaments) khổng lồ bao quanh các khoảng trống vũ trụ (cosmic voids).',
+        verified: 'Bản đồ khảo sát hàng triệu thiên hà (SDSS, DESI) xác nhận cấu trúc dạng bọt xốp với các nút giao là siêu cụm thiên hà.',
+        hypothesis: 'Cơ chế chính xác mà các sợi vật chất tối dẫn dắt dòng khí lạnh nuôi dưỡng sự hình thành thiên hà.',
+        specs: ['Quy mô sợi: > 300 triệu ly', 'Khoảng trống Boötes: ~330 triệu ly', 'Mật độ trung bình: ~6 proton/m³']
+      },
+      {
+        id: 'dark-matter',
+        layer: 'composition',
+        layerName: '2. Thành phần vũ trụ',
+        status: 'hypothesis',
+        title: 'Vật Chất Tối (Dark Matter)',
+        subtitle: 'Khung xương vô hình giữ các thiên hà không bị văng ra',
+        img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Bullet_Cluster_composite.jpg/800px-Bullet_Cluster_composite.jpg',
+        fallbackBg: 'linear-gradient(135deg, #020617, #164e63, #1e1b4b)',
+        fallbackIcon: 'fa-eye-slash',
+        overview: 'Chiếm 27% tổng năng lượng-vật chất vũ trụ (gấp 5 lần vật chất thường). Vật chất tối không phát sáng, không phản xạ hay hấp thụ ánh sáng nhưng tương tác hấp dẫn mạnh mẽ.',
+        verified: 'Đường cong quay phẳng của thiên hà xoắn ốc, thấu kính hấp dẫn mạnh quanh cụm thiên hà và ảnh chụp Cụm Đạn (Bullet Cluster).',
+        hypothesis: 'Bản chất hạt cấu tạo nên vật chất tối chưa được tìm thấy trực tiếp (các ứng viên: WIMP, Axion, hoặc Hố đen nguyên thủy).',
+        specs: ['Tỷ trọng: 26,8% vũ trụ', 'Tương tác: Hấp dẫn (và có thể lực yếu)', 'Trạng thái: Đang săn tìm hạt']
+      },
+      {
+        id: 'dark-energy',
+        layer: 'composition',
+        layerName: '2. Thành phần vũ trụ',
+        status: 'hypothesis',
+        title: 'Năng Lượng Tối (Dark Energy)',
+        subtitle: 'Động lực bí ẩn đẩy vũ trụ giãn nở gia tốc',
+        img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Dark_energy_expansion.jpg/800px-Dark_energy_expansion.jpg',
+        fallbackBg: 'linear-gradient(135deg, #1e1b4b, #311042, #090d16)',
+        fallbackIcon: 'fa-up-right-and-down-left-from-center',
+        overview: 'Chiếm tới 68% vũ trụ, năng lượng tối hoạt động như một lực phản hấp dẫn ở quy mô liên thiên hà, làm tốc độ giãn nở của không gian tăng nhanh trong 5 tỷ năm gần đây.',
+        verified: 'Quan sát độ sáng của các siêu tân tinh loại Ia ở xa và dao động âm thanh Baryon (BAO) cho thấy vũ trụ đang giãn nở gia tốc.',
+        hypothesis: 'Liệu năng lượng tối là Hằng số Vũ trụ học bất biến của Einstein (năng lượng chân không) hay một trường động lực thay đổi theo thời gian (Quintessence).',
+        specs: ['Tỷ trọng: 68,3% vũ trụ', 'Mật độ: ~7 × 10⁻³⁰ g/cm³', 'Mức độ bí ẩn: Lớn nhất vật lý hiện đại']
+      },
+      {
+        id: 'black-holes',
+        layer: 'galaxies',
+        layerName: '3. Thiên hà & Vòng đời sao',
+        status: 'verified',
+        title: 'Lỗ Đen & Chân Trời Sự Kiện',
+        subtitle: 'Vùng không-thời gian sụp đổ hoàn toàn',
+        img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Black_hole_-_Messier_87_crop_max_res.jpg/800px-Black_hole_-_Messier_87_crop_max_res.jpg',
+        fallbackBg: 'linear-gradient(135deg, #000000, #451a03, #78350f)',
+        fallbackIcon: 'fa-circle-dot',
+        overview: 'Được hình thành khi lõi ngôi sao siêu khối lượng sụp đổ hoặc tại tâm các thiên hà. Bên trong chân trời sự kiện, vận tốc thoát vượt quá tốc độ ánh sáng.',
+        verified: 'Ảnh chụp bóng lỗ đen M87* và Sagittarius A* (EHT), cùng tín hiệu sóng hấp dẫn từ sự va chạm các lỗ đen (LIGO/Virgo).',
+        hypothesis: 'Bản chất điểm kỳ dị ở tâm lỗ đen, bức xạ Hawking (chưa quan sát trực tiếp) và nghịch lý thông tin lỗ đen.',
+        specs: ['M87*: 6,5 tỷ M☉', 'Sgr A*: 4,3 triệu M☉', 'Vận tốc thoát: > 299.792 km/s']
+      },
+      {
+        id: 'stellar-evolution',
+        layer: 'galaxies',
+        layerName: '3. Thiên hà & Vòng đời sao',
+        status: 'verified',
+        title: 'Tinh Vân & Vòng Đời Các Ngôi Sao',
+        subtitle: 'Lò rèn nguyên tố hóa học của vũ trụ',
+        img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/Eagle_nebula_pillars.jpg/800px-Eagle_nebula_pillars.jpg',
+        fallbackBg: 'linear-gradient(135deg, #042f2e, #0f172a, #1e3a8a)',
+        fallbackIcon: 'fa-star',
+        overview: 'Các ngôi sao sinh ra trong tinh vân khí bụi lạnh, sống nhờ cân bằng giữa lực hấp dẫn và áp suất nhiệt hạch, rồi kết thúc thành Sao Lùn Trắng, Sao Neutron hoặc Lỗ Đen.',
+        verified: 'Biểu đồ Hertzsprung-Russell, quang phổ sao và quan sát trực tiếp các tàn tích siêu tân tinh (như Tinh vân Con Cua).',
+        hypothesis: 'Cơ chế chi tiết kích hoạt vụ nổ siêu tân tinh sụp đổ lõi ở quy mô 3D và quá trình tạo thành các ngôi sao đầu tiên.',
+        specs: ['Tuổi thọ Mặt Trời: ~10 tỷ năm', 'Nhiệt độ lõi sao: 15 – 100 triệu K', 'Nguồn gốc nguyên tố nặng']
+      },
+      {
+        id: 'exoplanets',
+        layer: 'solar',
+        layerName: '4. Hệ Mặt Trời & Ngoại hành tinh',
+        status: 'verified',
+        title: 'Ngoại Hành Tinh & Vùng Sống Được',
+        subtitle: 'Hơn 5.700 thế giới bên ngoài Hệ Mặt Trời',
+        img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/TRAPPIST-1_planets_-_artist_impression.jpg/800px-TRAPPIST-1_planets_-_artist_impression.jpg',
+        fallbackBg: 'linear-gradient(135deg, #082f49, #064e3b, #0f172a)',
+        fallbackIcon: 'fa-earth-americas',
+        overview: 'Nhân loại đã xác nhận hàng nghìn hành tinh quay quanh các ngôi sao khác, từ các "Sao Mộc nóng" đến các hệ hành tinh đá như TRAPPIST-1 nằm trong vùng Goldilocks.',
+        verified: 'Phát hiện qua phương pháp quá cảnh (Kepler, TESS) và vận tốc xuyên tâm; phân tích phổ khí quyển bằng James Webb.',
+        hypothesis: 'Sự tồn tại của dấu hiệu sinh học (biosignatures) và sự sống ngoài Trái Đất trên các ngoại hành tinh đá.',
+        specs: ['Số lượng xác nhận: > 5.700', 'Gần nhất: Proxima Centauri b (4,24 ly)', 'Hệ nổi bật: TRAPPIST-1 (7 hành tinh)']
+      },
+      {
+        id: 'jwst',
+        layer: 'observatory',
+        layerName: '5. Công cụ quan sát & Tàu thăm dò',
+        status: 'verified',
+        title: 'Kính Viễn Vọng Không Gian James Webb',
+        subtitle: 'Cỗ máy thời gian hồng ngoại tại điểm Lagrange L2',
+        img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/JWST_spacecraft_model_3.png/800px-JWST_spacecraft_model_3.png',
+        fallbackBg: 'linear-gradient(135deg, #172554, #090d16, #422006)',
+        fallbackIcon: 'fa-satellite',
+        overview: 'Kính thiên văn không gian mạnh nhất từng được chế tạo với 18 mảnh gương lục giác mạ vàng đường kính 6,5m và tấm chắn nắng 5 lớp giữ nhiệt độ ở -233°C.',
+        verified: 'Chụp ảnh các thiên hà cổ nhất chỉ 300 triệu năm sau Big Bang, xuyên qua bụi tinh vân và phân tích khí quyển ngoại hành tinh.',
+        hypothesis: 'Các phát hiện thiên hà quá lớn ở vũ trụ sơ khai đang thách thức và giúp hiệu chỉnh mô hình hình thành thiên hà hiện tại.',
+        specs: ['Gương chính: 6,5 mét (18 mảnh)', 'Vị trí: Điểm L2 (1,5 triệu km)', 'Bước sóng: Hồng ngoại (0,6 – 28,5 μm)']
+      },
+      {
+        id: 'ligo-voyager',
+        layer: 'observatory',
+        layerName: '5. Công cụ quan sát & Tàu thăm dò',
+        status: 'verified',
+        title: 'Đài Quan Sát Sóng Hấp Dẫn LIGO & Voyager 1',
+        subtitle: 'Lắng nghe rung động không-thời gian & Sứ giả liên sao',
+        img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Voyager_spacecraft.jpg/800px-Voyager_spacecraft.jpg',
+        fallbackBg: 'linear-gradient(135deg, #0f172a, #1e1b4b, #083344)',
+        fallbackIcon: 'fa-wave-square',
+        overview: 'LIGO mở ra kỷ nguyên thiên văn học đa tín hiệu khi đo được gợn sóng không-thời gian nhỏ hơn 1/10.000 đường kính proton; trong khi Voyager 1 là vật thể nhân tạo xa Trái Đất nhất.',
+        verified: 'LIGO phát hiện hàng chục vụ sáp nhập lỗ đen và sao neutron kể từ năm 2015. Voyager 1 đã vượt qua nhật quyển vào không gian liên sao.',
+        hypothesis: 'Sử dụng sóng hấp dẫn nguyên thủy trong tương lai (dự án LISA) để quan sát trực tiếp những giây đầu tiên sau Big Bang.',
+        specs: ['Độ nhạy LIGO: 10⁻²¹', 'Khoảng cách Voyager 1: > 24,5 tỷ km', 'Tín hiệu mất > 22,5 giờ tới Trái Đất']
+      },
+      {
+        id: 'quantum-gravity',
+        layer: 'frontier',
+        layerName: '6. Biên giới nhận thức',
+        status: 'hypothesis',
+        title: 'Lực Hấp Dẫn Lượng Tử & Thuyết Vạn Vật',
+        subtitle: 'Hợp nhất Thuyết Tương Đối Rộng và Cơ Học Lượng Tử',
+        img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/Calabi_yau_formatted.svg/800px-Calabi_yau_formatted.svg.png',
+        fallbackBg: 'linear-gradient(135deg, #2e1065, #090d16, #164e63)',
+        fallbackIcon: 'fa-infinity',
+        overview: 'Hai trụ cột vĩ đại nhất của vật lý thế kỷ 20 (Tương đối rộng mô tả cái rất lớn, Cơ học lượng tử mô tả cái rất nhỏ) lại mâu thuẫn nhau tại tâm lỗ đen và thời điểm Big Bang.',
+        verified: 'Cả hai lý thuyết đều đúng tuyệt đối trong phạm vi riêng của mình qua hàng nghìn thí nghiệm.',
+        hypothesis: 'Thuyết Dây (String Theory với 10–11 chiều không-thời gian) và Hấp dẫn Lượng tử Vòng (Loop Quantum Gravity) vẫn chưa có bằng chứng thực nghiệm.',
+        specs: ['Mục tiêu: Thống nhất 4 lực cơ bản', 'Ứng viên: Thuyết Dây, LQG', 'Trạng thái: Biên giới lý thuyết']
+      },
+      {
+        id: 'multiverse-fermi',
+        layer: 'frontier',
+        layerName: '6. Biên giới nhận thức',
+        status: 'hypothesis',
+        title: 'Đa Vũ Trụ & Nghịch Lý Fermi',
+        subtitle: 'Chúng ta có đơn độc? Vũ trụ của chúng ta có là duy nhất?',
+        img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Crab_Nebula.jpg/800px-Crab_Nebula.jpg',
+        fallbackBg: 'linear-gradient(135deg, #090d16, #3b0764, #4c0519)',
+        fallbackIcon: 'fa-question',
+        overview: 'Nghịch lý Fermi đặt câu hỏi về sự mâu thuẫn giữa xác suất tồn tại nền văn minh ngoài Trái Đất rất cao trong hàng nghìn tỷ thiên hà với sự im lặng tuyệt đối mà ta quan sát thấy.',
+        verified: 'Các khối xây dựng hữu cơ (axit amin) tồn tại phổ biến trên tiểu hành tinh và tinh vân trong không gian.',
+        hypothesis: 'Giả thuyết Bộ Lọc Lớn (Great Filter), giả thuyết Vườn Thú, và các mô hình Đa vũ trụ (Lạm phát vĩnh cửu, Đa thế giới lượng tử).',
+        specs: ['Phương trình Drake', 'Tìm kiếm SETI & kính vô tuyến', 'Trạng thái: Câu hỏi mở vĩ đại']
+      }
+    ];
+
+    // Dữ liệu 11 thiên thể cho Bảng quy đổi Trọng lượng & Tuổi
+    const CALC_BODIES = [
+      { name: 'Sao Thủy', g: 0.38, yearRatio: 0.241, color: '#a8a29e' },
+      { name: 'Sao Kim', g: 0.91, yearRatio: 0.615, color: '#fde047' },
+      { name: 'Trái Đất', g: 1.00, yearRatio: 1.000, color: '#38bdf8' },
+      { name: 'Mặt Trăng', g: 0.165, yearRatio: 1.000, color: '#cbd5e1', note: '(theo năm TĐ)' },
+      { name: 'Sao Hỏa', g: 0.38, yearRatio: 1.881, color: '#f97316' },
+      { name: 'Sao Mộc', g: 2.34, yearRatio: 11.86, color: '#fb923c' },
+      { name: 'Sao Thổ', g: 1.06, yearRatio: 29.45, color: '#facc15' },
+      { name: 'Sao Thiên Vương', g: 0.92, yearRatio: 84.01, color: '#2dd4bf' },
+      { name: 'Sao Hải Vương', g: 1.19, yearRatio: 164.8, color: '#3b82f6' },
+      { name: 'Sao Diêm Vương', g: 0.063, yearRatio: 247.9, color: '#e2e8f0' },
+      { name: 'Sao Neutron', g: 140000000000, yearRatio: 1.000, color: '#c084fc', isExtreme: true }
+    ];
+
+    // =========================================================================
+    // 2. NỀN VŨ TRỤ ĐA LỚP PARALLAX, DẢI NGÂN HÀ, SAO BĂNG & LENS FLARE
+    // =========================================================================
+    const bgCanvas = document.getElementById('space-bg-canvas');
+    const bgCtx = bgCanvas.getContext('2d');
+    let bgW = 0, bgH = 0;
+    let bgScene = 'deep'; // 'deep' | 'milkyway' | 'horizon'
+    let pointer = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
+    let starLayers = [[], [], []];
+    let meteors = [];
+    let bgTick = 0;
+
+    function initBgCanvas() {
+      bgW = bgCanvas.width = window.innerWidth;
+      bgH = bgCanvas.height = window.innerHeight;
+      const density = Math.min(340, Math.floor((bgW * bgH) / 4500));
+      const layerConfigs = [
+        { count: Math.floor(density * 0.55), speed: 0.012, maxR: 1.0, maxA: 0.45 },
+        { count: Math.floor(density * 0.30), speed: 0.030, maxR: 1.6, maxA: 0.72 },
+        { count: Math.floor(density * 0.15), speed: 0.060, maxR: 2.3, maxA: 0.95 }
+      ];
+
+      starLayers = layerConfigs.map(cfg => {
+        const arr = [];
+        for (let i = 0; i < cfg.count; i++) {
+          arr.push({
+            x: Math.random() * bgW,
+            y: Math.random() * bgH,
+            r: Math.random() * cfg.maxR + 0.35,
+            a: Math.random() * cfg.maxA + 0.15,
+            maxA: cfg.maxA,
+            twinkle: (Math.random() * 0.018 + 0.004) * (Math.random() > 0.5 ? 1 : -1),
+            parallax: cfg.speed,
+            hue: [195, 215, 260, 42][Math.floor(Math.random() * 4)]
+          });
+        }
+        return arr;
+      });
+    }
+
+    window.addEventListener('mousemove', e => {
+      pointer.x = e.clientX;
+      pointer.y = e.clientY;
+    }, { passive: true });
+
+    function setBgScene(scene) {
+      bgScene = scene;
+      document.querySelectorAll('.bg-scene-btn').forEach(btn => {
+        if (btn.getAttribute('data-bg') === scene) {
+          btn.className = 'bg-scene-btn px-2.5 py-1 rounded-lg bg-cyan-500/20 text-cyan-300 font-medium transition';
+        } else {
+          btn.className = 'bg-scene-btn px-2.5 py-1 rounded-lg text-slate-400 hover:text-white transition';
+        }
+      });
+      playClickTone(520);
+    }
+
+    function drawBackgroundLoop() {
+      bgTick += 0.004;
+      bgCtx.fillStyle = '#03050a';
+      bgCtx.fillRect(0, 0, bgW, bgH);
+
+      const dx = pointer.x - bgW / 2;
+      const dy = pointer.y - bgH / 2;
+
+      // Hiệu ứng tinh vân & cảnh nền theo lựa chọn
+      if (bgScene === 'deep') {
+        const g1 = bgCtx.createRadialGradient(bgW * 0.22 + Math.sin(bgTick) * 35, bgH * 0.28, 20, bgW * 0.22, bgH * 0.28, bgW * 0.45);
+        g1.addColorStop(0, 'rgba(34, 211, 238, 0.055)');
+        g1.addColorStop(0.5, 'rgba(30, 58, 138, 0.035)');
+        g1.addColorStop(1, 'transparent');
+        bgCtx.fillStyle = g1;
+        bgCtx.fillRect(0, 0, bgW, bgH);
+
+        const g2 = bgCtx.createRadialGradient(bgW * 0.8 + Math.cos(bgTick * 0.8) * 40, bgH * 0.72, 20, bgW * 0.8, bgH * 0.72, bgW * 0.48);
+        g2.addColorStop(0, 'rgba(129, 140, 248, 0.06)');
+        g2.addColorStop(0.5, 'rgba(88, 28, 135, 0.03)');
+        g2.addColorStop(1, 'transparent');
+        bgCtx.fillStyle = g2;
+        bgCtx.fillRect(0, 0, bgW, bgH);
+      } else if (bgScene === 'milkyway') {
+        // Dải Ngân Hà chéo bầu trời
+        bgCtx.save();
+        bgCtx.translate(bgW * 0.5, bgH * 0.5);
+        bgCtx.rotate(-0.48);
+        const mwGrad = bgCtx.createLinearGradient(0, -bgH * 0.35, 0, bgH * 0.35);
+        mwGrad.addColorStop(0, 'transparent');
+        mwGrad.addColorStop(0.35, 'rgba(56, 189, 248, 0.05)');
+        mwGrad.addColorStop(0.5, 'rgba(253, 224, 71, 0.08)');
+        mwGrad.addColorStop(0.65, 'rgba(168, 85, 247, 0.05)');
+        mwGrad.addColorStop(1, 'transparent');
+        bgCtx.fillStyle = mwGrad;
+        bgCtx.fillRect(-bgW, -bgH * 0.4, bgW * 2, bgH * 0.8);
+        bgCtx.restore();
+      } else if (bgScene === 'horizon') {
+        // Ánh sáng chân trời lỗ đen ấm áp
+        const hGrad = bgCtx.createRadialGradient(bgW * 0.5, bgH * 1.15, 40, bgW * 0.5, bgH * 1.15, bgW * 0.75);
+        hGrad.addColorStop(0, 'rgba(251, 191, 36, 0.16)');
+        hGrad.addColorStop(0.45, 'rgba(234, 88, 12, 0.06)');
+        hGrad.addColorStop(1, 'transparent');
+        bgCtx.fillStyle = hGrad;
+        bgCtx.fillRect(0, 0, bgW, bgH);
+      }
+
+      // Lens flare nhẹ ở góc trên trái
+      const flare = bgCtx.createRadialGradient(bgW * 0.08, bgH * 0.12, 2, bgW * 0.08, bgH * 0.12, 160);
+      flare.addColorStop(0, 'rgba(34, 211, 238, 0.12)');
+      flare.addColorStop(0.4, 'rgba(129, 140, 248, 0.04)');
+      flare.addColorStop(1, 'transparent');
+      bgCtx.fillStyle = flare;
+      bgCtx.fillRect(0, 0, bgW, bgH);
+
+      // Vẽ 3 tầng sao parallax
+      for (let layer of starLayers) {
+        for (let s of layer) {
+          s.a += s.twinkle;
+          if (s.a > s.maxA || s.a < 0.12) s.twinkle *= -1;
+          const px = (s.x - dx * s.parallax + bgW * 2) % bgW;
+          const py = (s.y - dy * s.parallax + bgH * 2) % bgH;
+
+          bgCtx.beginPath();
+          bgCtx.arc(px, py, s.r, 0, Math.PI * 2);
+          bgCtx.fillStyle = `hsla(${s.hue}, 85%, 88%, ${s.a})`;
+          bgCtx.fill();
+        }
+      }
+
+      // Sao băng ngẫu nhiên
+      if (Math.random() < 0.012 && meteors.length < 2) {
+        meteors.push({
+          x: Math.random() * bgW * 0.85,
+          y: Math.random() * bgH * 0.35,
+          len: Math.random() * 110 + 60,
+          vx: Math.random() * 10 + 10,
+          vy: Math.random() * 6 + 6,
+          life: 1
+        });
+      }
+
+      for (let i = meteors.length - 1; i >= 0; i--) {
+        const m = meteors[i];
+        m.x += m.vx;
+        m.y += m.vy;
+        m.life -= 0.022;
+        if (m.life <= 0) {
+          meteors.splice(i, 1);
+          continue;
+        }
+        const grad = bgCtx.createLinearGradient(m.x, m.y, m.x - m.vx * 6, m.y - m.vy * 6);
+        grad.addColorStop(0, `rgba(255, 255, 255, ${m.life})`);
+        grad.addColorStop(0.4, `rgba(34, 211, 238, ${m.life * 0.6})`);
+        grad.addColorStop(1, 'transparent');
+        bgCtx.strokeStyle = grad;
+        bgCtx.lineWidth = 1.8;
+        bgCtx.beginPath();
+        bgCtx.moveTo(m.x, m.y);
+        bgCtx.lineTo(m.x - m.vx * 6, m.y - m.vy * 6);
+        bgCtx.stroke();
+      }
+
+      requestAnimationFrame(drawBackgroundLoop);
+    }
+
+    // =========================================================================
+    // 3. THƯỚC ĐO QUY MÔ VŨ TRỤ TƯƠNG TÁC (COSMIC SCALE ZOOM)
+    // =========================================================================
+    function initScalePresets() {
+      const presets = [
+        { idx: 0, label: 'Planck' },
+        { idx: 2, label: 'Nguyên tử' },
+        { idx: 4, label: 'Con người' },
+        { idx: 6, label: 'Trái Đất' },
+        { idx: 8, label: 'Hệ Mặt Trời' },
+        { idx: 9, label: 'Ngân Hà' },
+        { idx: 11, label: 'Vũ trụ' }
+      ];
+      document.getElementById('scale-presets').innerHTML = presets.map(p => `
+        <button onclick="document.getElementById('cosmic-scale-slider').value=${p.idx}; updateScaleView(${p.idx}); playClickTone(480)"
+          class="px-2.5 py-1 rounded-lg bg-slate-900/90 hover:bg-cyan-500/20 border border-slate-800 hover:border-cyan-400/50 text-[11px] text-slate-300 hover:text-cyan-300 transition">
+          ${p.label}
+        </button>
+      `).join('');
+    }
+
+    function updateScaleView(val) {
+      const idx = parseInt(val, 10);
+      const item = COSMIC_SCALES[idx] || COSMIC_SCALES[6];
+
+      document.getElementById('scale-exponent-badge').textContent = item.exp;
+      document.getElementById('scale-domain-badge').textContent = item.domain;
+      document.getElementById('scale-title').textContent = item.title;
+      document.getElementById('scale-exact-size').textContent = 'Kích thước: ' + item.exactSize;
+      document.getElementById('scale-light-time').textContent = 'Ánh sáng đi qua: ' + item.lightTime;
+      document.getElementById('scale-desc').textContent = item.desc;
+      document.getElementById('scale-comparison').textContent = item.comparison;
+      document.getElementById('scale-instrument').textContent = item.instrument;
+
+      const statusTag = document.getElementById('scale-status-tag');
+      statusTag.textContent = item.status;
+      statusTag.className = `px-2.5 py-0.5 rounded-full text-xs font-medium border ${item.statusClass}`;
+
+      // Render minh họa trực quan tương ứng từng bậc quy mô
+      const vis = document.getElementById('scale-visual-container');
+      const visuals = {
+        quantum: `<div class="w-36 h-36 rounded-full border border-dashed border-amber-400/60 flex items-center justify-center scale-visual-ring" style="background: radial-gradient(circle, rgba(251,191,36,0.25), rgba(129,140,248,0.12), transparent);">
+          <div class="grid grid-cols-3 gap-2">
+            <span class="w-3 h-3 rounded-full bg-amber-300 animate-ping"></span>
+            <span class="w-3 h-3 rounded-full bg-cyan-400 animate-pulse"></span>
+            <span class="w-3 h-3 rounded-full bg-purple-400 animate-ping"></span>
+          </div>
+        </div>`,
+        proton: `<div class="w-32 h-32 rounded-full bg-rose-500/15 border border-rose-400/50 flex items-center justify-center scale-visual-ring shadow-[0_0_30px_rgba(251,113,133,0.3)]">
+          <div class="relative w-16 h-16">
+            <span class="absolute top-1 left-3 w-5 h-5 rounded-full bg-rose-400 shadow-lg"></span>
+            <span class="absolute bottom-2 left-1 w-5 h-5 rounded-full bg-cyan-400 shadow-lg"></span>
+            <span class="absolute bottom-2 right-1 w-5 h-5 rounded-full bg-amber-300 shadow-lg"></span>
+          </div>
+        </div>`,
+        atom: `<div class="relative w-40 h-40 flex items-center justify-center">
+          <div class="absolute inset-2 rounded-full border border-cyan-400/50 rotate-45"></div>
+          <div class="absolute inset-2 rounded-full border border-indigo-400/50 -rotate-45"></div>
+          <div class="absolute inset-6 rounded-full border border-purple-400/40"></div>
+          <div class="w-5 h-5 rounded-full bg-amber-400 shadow-[0_0_16px_#fbbf24]"></div>
+        </div>`,
+        dna: `<div class="w-36 h-36 rounded-2xl bg-emerald-500/10 border border-emerald-400/40 flex items-center justify-center scale-visual-ring">
+          <i class="fa-solid fa-dna text-6xl text-emerald-300 drop-shadow-[0_0_15px_rgba(52,211,153,0.6)]"></i>
+        </div>`,
+        human: `<div class="w-36 h-36 rounded-full bg-cyan-500/10 border border-cyan-400/40 flex items-center justify-center scale-visual-ring">
+          <i class="fa-solid fa-person-rays text-6xl text-cyan-300 drop-shadow-[0_0_15px_rgba(34,211,238,0.6)]"></i>
+        </div>`,
+        neutron: `<div class="w-32 h-32 rounded-full scale-visual-ring flex items-center justify-center" style="background: radial-gradient(circle, #e0e7ff, #818cf8 45%, #312e81 80%); box-shadow: 0 0 35px rgba(129,140,248,0.7);">
+          <div class="w-44 h-1 bg-cyan-300/80 rotate-25 blur-[0.5px]"></div>
+        </div>`,
+        earth: `<div class="w-36 h-36 rounded-full scale-visual-ring" style="background: radial-gradient(circle at 30% 30%, #7dd3fc, #0284c7 48%, #059669 72%, #082f49 100%); box-shadow: 0 0 35px rgba(56,189,248,0.5), inset -16px -16px 30px rgba(2,6,23,0.85);"></div>`,
+        sun: `<div class="w-40 h-40 rounded-full scale-visual-ring" style="background: radial-gradient(circle at 35% 35%, #fef9c3, #fbbf24 50%, #ea580c 85%, #9a3412 100%); box-shadow: 0 0 55px rgba(251,191,36,0.75);"></div>`,
+        solar_system: `<div class="relative w-44 h-44 flex items-center justify-center">
+          <div class="absolute inset-1 rounded-full border border-slate-600/60"></div>
+          <div class="absolute inset-6 rounded-full border border-cyan-400/50"></div>
+          <div class="absolute inset-12 rounded-full border border-amber-400/50"></div>
+          <div class="w-6 h-6 rounded-full bg-amber-400 shadow-[0_0_20px_#fbbf24]"></div>
+        </div>`,
+        galaxy: `<div class="w-44 h-44 rounded-full scale-visual-ring flex items-center justify-center" style="background: radial-gradient(ellipse at center, #fef08a 0%, #38bdf8 28%, rgba(129,140,248,0.25) 58%, transparent 75%); transform: rotate(-20deg) scaleY(0.62);">
+          <div class="w-8 h-8 rounded-full bg-white blur-[2px]"></div>
+        </div>`,
+        supercluster: `<div class="w-44 h-44 rounded-2xl bg-indigo-950/50 border border-indigo-400/30 flex items-center justify-center p-4">
+          <svg viewBox="0 0 100 100" class="w-full h-full stroke-cyan-300/70 fill-none" stroke-width="1.2">
+            <path d="M10,50 Q45,20 90,35 M20,85 Q50,45 80,15 M15,20 Q55,60 85,80" />
+            <circle cx="50" cy="45" r="4" class="fill-amber-300 stroke-none"/>
+            <circle cx="25" cy="30" r="2.5" class="fill-cyan-300 stroke-none"/>
+            <circle cx="75" cy="70" r="3" class="fill-purple-300 stroke-none"/>
+          </svg>
+        </div>`,
+        universe: `<div class="w-40 h-40 rounded-full border-2 border-cyan-300/70 scale-visual-ring flex items-center justify-center" style="background: radial-gradient(circle, rgba(34,211,238,0.25), rgba(129,140,248,0.35), rgba(251,191,36,0.2)); box-shadow: 0 0 40px rgba(34,211,238,0.35);">
+          <span class="font-mono-tech text-xs text-white font-bold">93 TỶ LY</span>
+        </div>`
+      };
+      vis.innerHTML = visuals[item.visualType] || visuals.earth;
+    }
+
+    // =========================================================================
+    // 4. PHÒNG MÔ PHỎNG VẬT LÝ TƯƠNG TÁC (HỆ MẶT TRỜI 2.5D & HỐ ĐEN LENSING)
+    // =========================================================================
+    const labCanvas = document.getElementById('lab-canvas');
+    const lCtx = labCanvas.getContext('2d');
+
+    const solarLab = {
+      mode: 'solar', // 'solar' | 'blackhole'
+      isPlaying: true,
+      speed: 1,
+      showOrbits: true,
+      showLabels: true,
+      selectedId: 'sun',
+      focusedId: null,
+      zoom: 1,
+      targetZoom: 1,
+      panX: 0,
+      panY: 0,
+      targetPanX: 0,
+      targetPanY: 0,
+      tilt: 0.45,
+      angles: {},
+      screenHitboxes: []
+    };
+
+    // Khởi tạo góc ban đầu cho các hành tinh
+    SOLAR_OBJECTS.forEach((obj, i) => {
+      solarLab.angles[obj.id] = i * 1.15;
+    });
+
+    // Tham số Hố Đen & Thấu Kính Hấp Dẫn
+    const bhLab = {
+      massRadius: 46,
+      spin: 9,
+      tiltDeg: 16,
+      diskParticles: [],
+      photons: []
+    };
+
+    function initBlackHoleParticles() {
+      bhLab.diskParticles = [];
+      for (let i = 0; i < 240; i++) {
+        bhLab.diskParticles.push({
+          angle: Math.random() * Math.PI * 2,
+          distRatio: 1.45 + Math.random() * 2.4,
+          size: Math.random() * 2.2 + 0.8,
+          hue: Math.random() > 0.35 ? 36 : 22,
+          alpha: Math.random() * 0.65 + 0.25
+        });
+      }
+    }
+
+    function updateBhParams(key, val) {
+      const v = parseFloat(val);
+      if (key === 'mass') {
+        bhLab.massRadius = v;
+        const solarMasses = ((v / 46) * 4.3).toFixed(1);
+        document.getElementById('bh-mass-val').textContent = `${solarMasses} triệu M☉`;
+      } else if (key === 'spin') {
+        bhLab.spin = v;
+        const cRatio = Math.min(0.99, (0.4 + (v / 20) * 0.59)).toFixed(2);
+        document.getElementById('bh-spin-val').textContent = `${cRatio} c`;
+      } else if (key === 'tilt') {
+        bhLab.tiltDeg = v;
+        document.getElementById('bh-tilt-val').textContent = `${v}°`;
+      }
+    }
+
+    function firePhotonBeams() {
+      const w = labCanvas.width;
+      const h = labCanvas.height;
+      const startX = Math.max(30, w * 0.12);
+      const centerY = h / 2;
+      const offsets = [-125, -92, -68, -48, -28, 0, 28, 48, 68, 92, 125];
+
+      offsets.forEach((dy, idx) => {
+        bhLab.photons.push({
+          x: startX,
+          y: centerY + dy,
+          vx: 5.5,
+          vy: 0,
+          trail: [],
+          color: idx % 2 === 0 ? '#22d3ee' : '#fbbf24',
+          alive: true
+        });
+      });
+      playClickTone(680);
+    }
+
+    function switchLabMode(mode) {
+      solarLab.mode = mode;
+      const sBtn = document.getElementById('mode-solar-btn');
+      const bhBtn = document.getElementById('mode-bh-btn');
+      const sBottom = document.getElementById('solar-bottom-controls');
+      const sPanel = document.getElementById('solar-side-panel');
+      const bhPanel = document.getElementById('bh-side-panel');
+
+      if (mode === 'solar') {
+        sBtn.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-display font-semibold bg-cyan-500 text-slate-950 transition flex items-center gap-2';
+        bhBtn.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-display font-semibold text-slate-300 hover:text-white transition flex items-center gap-2';
+        sBottom.classList.remove('hidden');
+        sPanel.classList.remove('hidden');
+        sPanel.classList.add('flex');
+        bhPanel.classList.add('hidden');
+        bhPanel.classList.remove('flex');
+        document.getElementById('lab-hud-title').textContent = 'MÔ HÌNH HỆ MẶT TRỜI • GÓC NHÌN TOÀN CẢNH';
+        document.getElementById('lab-hud-hint').textContent = 'Kéo để di chuyển • Cuộn hoặc chụm 2 ngón để thu phóng • Chạm hành tinh để xem chi tiết';
+      } else {
+        bhBtn.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-display font-semibold bg-amber-400 text-slate-950 transition flex items-center gap-2';
+        sBtn.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-display font-semibold text-slate-300 hover:text-white transition flex items-center gap-2';
+        sBottom.classList.add('hidden');
+        sPanel.classList.add('hidden');
+        sPanel.classList.remove('flex');
+        bhPanel.classList.remove('hidden');
+        bhPanel.classList.add('flex');
+        document.getElementById('lab-hud-title').textContent = 'MÔ PHỎNG THẤU KÍNH HẤP DẪN HỐ ĐEN (RELATIVISTIC LENSING)';
+        document.getElementById('lab-hud-hint').textContent = 'Nhấp lên Canvas hoặc bấm "Phóng Chùm Tia Photon" để quan sát ánh sáng bị uốn cong';
+        if (bhLab.photons.length === 0) firePhotonBeams();
+      }
+      playClickTone(560);
+    }
+
+    function resizeLabCanvas() {
+      const box = labCanvas.parentElement.getBoundingClientRect();
+      labCanvas.width = box.width;
+      labCanvas.height = box.height;
+    }
+
+    // Xử lý kéo thả & cảm ứng đa điểm trên Lab Canvas
+    let dragActive = false;
+    let dragOrigin = { x: 0, y: 0 };
+    let tapOrigin = { x: 0, y: 0 };
+    let pinchDist0 = null;
+    let pinchZoom0 = 1;
+
+    labCanvas.addEventListener('mousedown', e => {
+      dragActive = true;
+      tapOrigin = { x: e.clientX, y: e.clientY };
+      dragOrigin = { x: e.clientX - solarLab.targetPanX, y: e.clientY - solarLab.targetPanY };
+    });
+
+    window.addEventListener('mousemove', e => {
+      if (!dragActive || solarLab.mode !== 'solar') return;
+      solarLab.focusedId = null;
+      document.getElementById('lab-hud-title').textContent = 'MÔ HÌNH HỆ MẶT TRỜI • GÓC NHÌN TỰ DO';
+      solarLab.targetPanX = e.clientX - dragOrigin.x;
+      solarLab.targetPanY = e.clientY - dragOrigin.y;
+    });
+
+    window.addEventListener('mouseup', () => {
+      dragActive = false;
+    });
+
+    labCanvas.addEventListener('click', e => {
+      const moved = Math.hypot(e.clientX - tapOrigin.x, e.clientY - tapOrigin.y);
+      if (moved > 8) return;
+
+      const rect = labCanvas.getBoundingClientRect();
+      const cx = e.clientX - rect.left;
+      const cy = e.clientY - rect.top;
+
+      if (solarLab.mode === 'solar') {
+        for (let i = solarLab.screenHitboxes.length - 1; i >= 0; i--) {
+          const hb = solarLab.screenHitboxes[i];
+          if (Math.hypot(cx - hb.x, cy - hb.y) <= Math.max(hb.r + 12, 22)) {
+            selectSolarBody(hb.id, true);
+            break;
+          }
+        }
+      } else {
+        // Phóng tia photon tại điểm nhấp chuột
+        bhLab.photons.push({
+          x: cx,
+          y: cy,
+          vx: 5.5,
+          vy: 0,
+          trail: [],
+          color: '#22d3ee',
+          alive: true
+        });
+        playClickTone(720);
+      }
+    });
+
+    labCanvas.addEventListener('wheel', e => {
+      if (solarLab.mode !== 'solar') return;
+      e.preventDefault();
+      const factor = e.deltaY > 0 ? 0.9 : 1.12;
+      solarLab.targetZoom = Math.min(3.4, Math.max(0.55, solarLab.targetZoom * factor));
+    }, { passive: false });
+
+    labCanvas.addEventListener('touchstart', e => {
+      if (e.touches.length === 1) {
+        const t = e.touches[0];
+        dragActive = true;
+        tapOrigin = { x: t.clientX, y: t.clientY };
+        dragOrigin = { x: t.clientX - solarLab.targetPanX, y: t.clientY - solarLab.targetPanY };
+      } else if (e.touches.length === 2 && solarLab.mode === 'solar') {
+        dragActive = false;
+        pinchDist0 = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+        pinchZoom0 = solarLab.targetZoom;
+      }
+    }, { passive: false });
+
+    labCanvas.addEventListener('touchmove', e => {
+      e.preventDefault();
+      if (solarLab.mode !== 'solar') return;
+      if (e.touches.length === 1 && dragActive) {
+        const t = e.touches[0];
+        solarLab.focusedId = null;
+        solarLab.targetPanX = t.clientX - dragOrigin.x;
+        solarLab.targetPanY = t.clientY - dragOrigin.y;
+      } else if (e.touches.length === 2 && pinchDist0) {
+        const d = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+        solarLab.targetZoom = Math.min(3.4, Math.max(0.55, pinchZoom0 * (d / pinchDist0)));
+      }
+    }, { passive: false });
+
+    labCanvas.addEventListener('touchend', e => {
+      if (e.changedTouches.length === 1 && dragActive) {
+        const t = e.changedTouches[0];
+        const moved = Math.hypot(t.clientX - tapOrigin.x, t.clientY - tapOrigin.y);
+        if (moved < 10) {
+          const rect = labCanvas.getBoundingClientRect();
+          const cx = t.clientX - rect.left;
+          const cy = t.clientY - rect.top;
+          if (solarLab.mode === 'solar') {
+            for (let i = solarLab.screenHitboxes.length - 1; i >= 0; i--) {
+              const hb = solarLab.screenHitboxes[i];
+              if (Math.hypot(cx - hb.x, cy - hb.y) <= Math.max(hb.r + 14, 24)) {
+                selectSolarBody(hb.id, true);
+                break;
+              }
+            }
+          } else {
+            bhLab.photons.push({ x: cx, y: cy, vx: 5.5, vy: 0, trail: [], color: '#22d3ee', alive: true });
+          }
+        }
+      }
+      dragActive = false;
+      pinchDist0 = null;
+    });
+
+    function initSolarPills() {
+      const box = document.getElementById('solar-quick-pills');
+      box.innerHTML = SOLAR_OBJECTS.map(obj => `
+        <button onclick="selectSolarBody('${obj.id}', true)" data-sp-pill="${obj.id}"
+          class="px-2 py-1 rounded-lg bg-slate-900 border border-slate-800 hover:border-cyan-400/60 text-[11px] text-slate-300 flex items-center gap-1 transition">
+          <span class="w-2 h-2 rounded-full" style="background:${obj.color}"></span> ${obj.name}
+        </button>
+      `).join('');
+    }
+
+    function selectSolarBody(id, zoomFocus = false) {
+      const obj = SOLAR_OBJECTS.find(o => o.id === id);
+      if (!obj) return;
+      solarLab.selectedId = id;
+
+      document.querySelectorAll('[data-sp-pill]').forEach(btn => {
+        if (btn.getAttribute('data-sp-pill') === id) {
+          btn.className = 'px-2 py-1 rounded-lg bg-cyan-500/20 border border-cyan-400 text-[11px] text-cyan-300 font-semibold flex items-center gap-1 transition';
+        } else {
+          btn.className = 'px-2 py-1 rounded-lg bg-slate-900 border border-slate-800 hover:border-cyan-400/60 text-[11px] text-slate-300 flex items-center gap-1 transition';
+        }
+      });
+
+      document.getElementById('sp-name').textContent = obj.name;
+      document.getElementById('sp-subtitle').textContent = obj.en;
+      document.getElementById('sp-type').textContent = obj.type;
+      document.getElementById('sp-desc').textContent = obj.desc;
+      document.getElementById('sp-diameter').textContent = obj.diameter;
+      document.getElementById('sp-temp').textContent = obj.temp;
+      document.getElementById('sp-orbit').textContent = obj.orbit;
+      document.getElementById('sp-atmo').textContent = obj.atmo;
+      document.getElementById('sp-fact').textContent = obj.fact;
+
+      if (zoomFocus) {
+        solarLab.focusedId = id;
+        document.getElementById('lab-hud-title').textContent = `THEO DÕI: ${obj.name.toUpperCase()}`;
+        if (id === 'sun') {
+          solarLab.targetZoom = 1.35;
+          solarLab.targetPanX = 0;
+          solarLab.targetPanY = 0;
+        } else {
+          solarLab.targetZoom = 1.75;
+        }
+      }
+      playClickTone(540);
+    }
+
+    function resetLabView() {
+      if (solarLab.mode === 'solar') {
+        solarLab.focusedId = null;
+        solarLab.targetZoom = 1;
+        solarLab.targetPanX = 0;
+        solarLab.targetPanY = 0;
+        document.getElementById('lab-hud-title').textContent = 'MÔ HÌNH HỆ MẶT TRỜI • GÓC NHÌN TOÀN CẢNH';
+      } else {
+        bhLab.photons = [];
+        firePhotonBeams();
+      }
+      playClickTone(440);
+    }
+
+    function toggleSolarPlay() {
+      solarLab.isPlaying = !solarLab.isPlaying;
+      document.getElementById('solar-play-icon').className = solarLab.isPlaying ? 'fa-solid fa-pause' : 'fa-solid fa-play';
+      document.getElementById('solar-play-text').textContent = solarLab.isPlaying ? 'TẠM DỪNG' : 'TIẾP TỤC';
+    }
+
+    function setSolarSpeed(s) {
+      solarLab.speed = s;
+      document.querySelectorAll('.sspeed-btn').forEach(b => {
+        if (Number(b.getAttribute('data-sspeed')) === s) {
+          b.className = 'sspeed-btn px-2 py-0.5 rounded text-xs font-mono-tech bg-cyan-500 text-slate-950 font-bold';
+        } else {
+          b.className = 'sspeed-btn px-2 py-0.5 rounded text-xs font-mono-tech text-slate-400 hover:text-white';
+        }
+      });
+    }
+
+    // Vòng lặp kết xuất Lab Canvas (Chế độ 1: Solar System 2.5D, Chế độ 2: Black Hole Lensing)
+    function drawLabLoop() {
+      const w = labCanvas.width;
+      const h = labCanvas.height;
+      lCtx.clearRect(0, 0, w, h);
+
+      if (solarLab.mode === 'solar') {
+        renderSolarScene(w, h);
+      } else {
+        renderBlackHoleScene(w, h);
+      }
+
+      requestAnimationFrame(drawLabLoop);
+    }
+
+    function renderSolarScene(w, h) {
+      const baseScale = Math.min(w, h) / 750;
+
+      if (solarLab.focusedId && solarLab.focusedId !== 'sun') {
+        const targetObj = SOLAR_OBJECTS.find(o => o.id === solarLab.focusedId);
+        if (targetObj) {
+          const ang = solarLab.angles[targetObj.id];
+          solarLab.targetPanX = -Math.cos(ang) * targetObj.dist * baseScale * solarLab.zoom;
+          solarLab.targetPanY = -Math.sin(ang) * targetObj.dist * solarLab.tilt * baseScale * solarLab.zoom;
+        }
+      }
+
+      solarLab.zoom += (solarLab.targetZoom - solarLab.zoom) * 0.08;
+      solarLab.panX += (solarLab.targetPanX - solarLab.panX) * 0.08;
+      solarLab.panY += (solarLab.targetPanY - solarLab.panY) * 0.08;
+
+      const cx = w / 2 + solarLab.panX;
+      const cy = h / 2 + solarLab.panY - 12;
+      const sc = baseScale * solarLab.zoom;
+
+      if (solarLab.isPlaying) {
+        SOLAR_OBJECTS.forEach(o => {
+          if (o.speed > 0) solarLab.angles[o.id] += o.speed * solarLab.speed * 0.45;
+        });
+      }
+
+      // Quỹ đạo elip
+      if (solarLab.showOrbits) {
+        SOLAR_OBJECTS.forEach(o => {
+          if (o.dist === 0) return;
+          lCtx.beginPath();
+          lCtx.ellipse(cx, cy, o.dist * sc, o.dist * solarLab.tilt * sc, 0, 0, Math.PI * 2);
+          const active = solarLab.selectedId === o.id;
+          lCtx.strokeStyle = active ? 'rgba(34, 211, 238, 0.65)' : 'rgba(148, 163, 184, 0.16)';
+          lCtx.lineWidth = active ? 1.5 : 1;
+          lCtx.stroke();
+        });
+      }
+
+      // Sắp xếp chiều sâu
+      solarLab.screenHitboxes = [];
+      const items = SOLAR_OBJECTS.map(o => {
+        const ang = solarLab.angles[o.id];
+        const x = cx + Math.cos(ang) * o.dist * sc;
+        const y = cy + Math.sin(ang) * o.dist * solarLab.tilt * sc;
+        const persp = o.dist === 0 ? 1 : (1 + Math.sin(ang) * 0.15);
+        const r = o.r * sc * persp;
+        return { ...o, x, y, r, ang };
+      }).sort((a, b) => a.y - b.y);
+
+      items.forEach(o => {
+        solarLab.screenHitboxes.push({ id: o.id, x: o.x, y: o.y, r: o.r });
+
+        if (o.id === 'sun') {
+          const glow = lCtx.createRadialGradient(o.x, o.y, o.r * 0.3, o.x, o.y, o.r * 3.5);
+          glow.addColorStop(0, 'rgba(254, 240, 138, 0.9)');
+          glow.addColorStop(0.35, 'rgba(251, 146, 60, 0.35)');
+          glow.addColorStop(1, 'transparent');
+          lCtx.fillStyle = glow;
+          lCtx.beginPath();
+          lCtx.arc(o.x, o.y, o.r * 3.5, 0, Math.PI * 2);
+          lCtx.fill();
+        }
+
+        if (solarLab.selectedId === o.id) {
+          lCtx.beginPath();
+          lCtx.arc(o.x, o.y, o.r + 7, 0, Math.PI * 2);
+          lCtx.strokeStyle = 'rgba(34, 211, 238, 0.85)';
+          lCtx.lineWidth = 1.4;
+          lCtx.setLineDash([4, 4]);
+          lCtx.stroke();
+          lCtx.setLineDash([]);
+        }
+
+        // Vành đai Sao Thổ (nửa sau)
+        if (o.hasRing) drawSaturnArc(o.x, o.y, o.r, true);
+
+        // Khối cầu 3D có đổ bóng
+        const pGrad = lCtx.createRadialGradient(o.x - o.r * 0.32, o.y - o.r * 0.32, o.r * 0.08, o.x, o.y, o.r);
+        pGrad.addColorStop(0, o.coreColor);
+        pGrad.addColorStop(0.45, o.color);
+        pGrad.addColorStop(1, o.darkColor);
+
+        lCtx.beginPath();
+        lCtx.arc(o.x, o.y, o.r, 0, Math.PI * 2);
+        lCtx.fillStyle = pGrad;
+        lCtx.fill();
+
+        // Vân sọc Sao Mộc
+        if (o.banded && o.r > 5) {
+          lCtx.save();
+          lCtx.beginPath();
+          lCtx.arc(o.x, o.y, o.r, 0, Math.PI * 2);
+          lCtx.clip();
+          lCtx.fillStyle = 'rgba(124, 45, 18, 0.35)';
+          lCtx.fillRect(o.x - o.r, o.y - o.r * 0.35, o.r * 2, o.r * 0.22);
+          lCtx.fillRect(o.x - o.r, o.y + o.r * 0.15, o.r * 2, o.r * 0.2);
+          lCtx.restore();
+        }
+
+        // Mặt Trăng quay quanh Trái Đất
+        if (o.hasMoon) {
+          const mAng = o.ang * 12;
+          const mx = o.x + Math.cos(mAng) * (o.r + 8 * sc);
+          const my = o.y + Math.sin(mAng) * (o.r + 8 * sc) * 0.5;
+          lCtx.beginPath();
+          lCtx.arc(mx, my, Math.max(1.8, 2.2 * sc), 0, Math.PI * 2);
+          lCtx.fillStyle = '#e2e8f0';
+          lCtx.fill();
+        }
+
+        // Vành đai Sao Thổ (nửa trước)
+        if (o.hasRing) drawSaturnArc(o.x, o.y, o.r, false);
+
+        if (solarLab.showLabels) {
+          lCtx.font = solarLab.selectedId === o.id ? '600 12px "Be Vietnam Pro", sans-serif' : '400 11px "Be Vietnam Pro", sans-serif';
+          lCtx.fillStyle = solarLab.selectedId === o.id ? '#22d3ee' : 'rgba(226, 232, 240, 0.82)';
+          lCtx.textAlign = 'center';
+          lCtx.fillText(o.name, o.x, o.y + o.r + 15);
+        }
+      });
+    }
+
+    function drawSaturnArc(x, y, r, back) {
+      lCtx.save();
+      lCtx.translate(x, y);
+      lCtx.rotate(-0.3);
+      lCtx.beginPath();
+      lCtx.ellipse(0, 0, r * 2.3, r * 0.72, 0, back ? Math.PI : 0, back ? Math.PI * 2 : Math.PI);
+      lCtx.strokeStyle = 'rgba(253, 224, 71, 0.55)';
+      lCtx.lineWidth = Math.max(2, r * 0.32);
+      lCtx.stroke();
+      lCtx.restore();
+    }
+
+    function renderBlackHoleScene(w, h) {
+      const cx = w / 2;
+      const cy = h / 2;
+      const rs = bhLab.massRadius;
+      const tiltRatio = Math.sin((bhLab.tiltDeg * Math.PI) / 180);
+
+      // 1. Vòng Einstein & Đĩa bồi tụ bị bẻ cong lên trên & dưới (Kiểu Gargantua)
+      const outerLens = rs * 2.45;
+      const upperArch = lCtx.createRadialGradient(cx, cy, rs * 1.15, cx, cy, outerLens);
+      upperArch.addColorStop(0, 'rgba(255, 251, 235, 0.92)');
+      upperArch.addColorStop(0.28, 'rgba(251, 191, 36, 0.65)');
+      upperArch.addColorStop(0.65, 'rgba(234, 88, 12, 0.25)');
+      upperArch.addColorStop(1, 'transparent');
+
+      lCtx.save();
+      lCtx.beginPath();
+      lCtx.arc(cx, cy, outerLens, Math.PI, Math.PI * 2);
+      lCtx.fillStyle = upperArch;
+      lCtx.fill();
+
+      // Vòm sáng phụ phía dưới
+      lCtx.beginPath();
+      lCtx.arc(cx, cy, outerLens * 0.85, 0, Math.PI);
+      lCtx.fillStyle = upperArch;
+      lCtx.fill();
+      lCtx.restore();
+
+      // 2. Đĩa bồi tụ nằm ngang (nửa sau)
+      drawAccretionDiskHalf(cx, cy, rs, tiltRatio, true);
+
+      // 3. Vòng Photon & Bóng Đen Chân Trời Sự Kiện
+      lCtx.beginPath();
+      lCtx.arc(cx, cy, rs * 1.12, 0, Math.PI * 2);
+      lCtx.strokeStyle = 'rgba(254, 240, 138, 0.85)';
+      lCtx.lineWidth = 2.5;
+      lCtx.stroke();
+
+      lCtx.beginPath();
+      lCtx.arc(cx, cy, rs, 0, Math.PI * 2);
+      lCtx.fillStyle = '#000000';
+      lCtx.fill();
+
+      // 4. Đĩa bồi tụ nằm ngang (nửa trước)
+      drawAccretionDiskHalf(cx, cy, rs, tiltRatio, false);
+
+      // 5. Cập nhật & Vẽ các chùm tia Photon bị bẻ cong bởi lực hấp dẫn
+      const GM = rs * rs * 5.6;
+      for (let i = bhLab.photons.length - 1; i >= 0; i--) {
+        const p = bhLab.photons[i];
+        if (!p.alive) {
+          bhLab.photons.splice(i, 1);
+          continue;
+        }
+        const dx = cx - p.x;
+        const dy = cy - p.y;
+        const distSq = dx * dx + dy * dy;
+        const dist = Math.sqrt(distSq);
+
+        // Nếu chạm chân trời sự kiện -> bị nuốt chửng
+        if (dist <= rs * 1.02) {
+          p.alive = false;
+          continue;
+        }
+
+        // Lực bẻ cong tia sáng tương đối tính
+        const accel = GM / Math.max(distSq, 200);
+        p.vx += (dx / dist) * accel * 0.14;
+        p.vy += (dy / dist) * accel * 0.14;
+
+        // Chuẩn hóa tốc độ ánh sáng c không đổi
+        const speed = Math.hypot(p.vx, p.vy);
+        p.vx = (p.vx / speed) * 5.8;
+        p.vy = (p.vy / speed) * 5.8;
+
+        p.x += p.vx;
+        p.y += p.vy;
+        p.trail.push({ x: p.x, y: p.y });
+        if (p.trail.length > 48) p.trail.shift();
+
+        if (p.x < -50 || p.x > w + 50 || p.y < -50 || p.y > h + 50) {
+          p.alive = false;
+          continue;
+        }
+
+        // Vẽ quỹ đạo tia sáng
+        if (p.trail.length > 1) {
+          lCtx.beginPath();
+          lCtx.moveTo(p.trail[0].x, p.trail[0].y);
+          for (let pt of p.trail) lCtx.lineTo(pt.x, pt.y);
+          lCtx.strokeStyle = p.color;
+          lCtx.lineWidth = 2;
+          lCtx.stroke();
+        }
+
+        lCtx.beginPath();
+        lCtx.arc(p.x, p.y, 3, 0, Math.PI * 2);
+        lCtx.fillStyle = '#ffffff';
+        lCtx.fill();
+      }
+    }
+
+    function drawAccretionDiskHalf(cx, cy, rs, tiltRatio, isBack) {
+      const angSpeed = bhLab.spin * 0.004;
+      for (let pt of bhLab.diskParticles) {
+        pt.angle += angSpeed / Math.sqrt(pt.distRatio);
+        const sinA = Math.sin(pt.angle);
+        if ((isBack && sinA >= 0) || (!isBack && sinA < 0)) continue;
+
+        const rX = rs * pt.distRatio * 1.35;
+        const rY = rX * tiltRatio;
+        const x = cx + Math.cos(pt.angle) * rX;
+        const y = cy + sinA * rY;
+
+        // Hiệu ứng dịch chuyển Doppler: bên tiến về phía người quan sát sáng xanh/trắng hơn
+        const dopplerBoost = Math.cos(pt.angle) < 0 ? 1.25 : 0.75;
+        lCtx.beginPath();
+        lCtx.arc(x, y, pt.size, 0, Math.PI * 2);
+        lCtx.fillStyle = `hsla(${pt.hue}, 95%, ${Math.min(88, 58 * dopplerBoost)}%, ${pt.alpha})`;
+        lCtx.fill();
+      }
+    }
+
+    // =========================================================================
+    // 5. THÀNH PHẦN VŨ TRỤ & DÒNG THỜI GIAN 13,8 TỶ NĂM
+    // =========================================================================
+    const COMP_DATA = {
+      dark_energy: {
+        pct: '68%',
+        short: 'Năng lượng tối',
+        title: 'Năng Lượng Tối (Dark Energy)',
+        status: 'Bản chất chưa rõ',
+        statusClass: 'bg-rose-500/15 text-rose-300 border-rose-400/30',
+        colorClass: 'text-indigo-300',
+        desc: 'Một dạng năng lượng bí ẩn thấm đẫm không gian, tạo ra áp suất âm khiến vũ trụ giãn nở ngày càng nhanh hơn thay vì chậm lại do lực hấp dẫn.',
+        evidence: 'Quan sát siêu tân tinh loại Ia ở xa (1998) và bức xạ nền vi sóng vũ trụ (CMB).'
+      },
+      dark_matter: {
+        pct: '27%',
+        short: 'Vật chất tối',
+        title: 'Vật Chất Tối (Dark Matter)',
+        status: 'Đã thấy tác động hấp dẫn',
+        statusClass: 'bg-cyan-500/15 text-cyan-300 border-cyan-400/30',
+        colorClass: 'text-cyan-300',
+        desc: 'Vật chất vô hình không phát sáng nhưng đóng vai trò khung giàn hấp dẫn giữ các thiên hà không bị văng tan khi tự quay tốc độ cao.',
+        evidence: 'Tốc độ quay của sao ở rìa thiên hà, thấu kính hấp dẫn và va chạm Cụm Đạn.'
+      },
+      ordinary: {
+        pct: '5%',
+        short: 'Vật chất thường',
+        title: 'Vật Chất Thường (Baryonic Matter)',
+        status: 'Đã hiểu rõ cơ bản',
+        statusClass: 'bg-emerald-500/15 text-emerald-300 border-emerald-400/30',
+        colorClass: 'text-amber-300',
+        desc: 'Tất cả nguyên tử tạo nên ngôi sao, hành tinh, tinh vân, hố đen, đại dương và cơ thể con người chỉ chiếm vỏn vẹn ~4,9% tổng vũ trụ.',
+        evidence: 'Quang phổ thiên văn, vật lý hạt nguyên tử và quan sát trực tiếp.'
+      }
+    };
+
+    function selectCosmicComp(key) {
+      const d = COMP_DATA[key];
+      if (!d) return;
+      document.getElementById('comp-center-pct').textContent = d.pct;
+      document.getElementById('comp-center-pct').className = `font-mono-tech text-2xl font-bold ${d.colorClass}`;
+      document.getElementById('comp-center-name').textContent = d.short;
+      document.getElementById('comp-detail-title').textContent = d.title;
+      document.getElementById('comp-detail-title').className = `font-display font-bold text-sm ${d.colorClass}`;
+      document.getElementById('comp-detail-desc').textContent = d.desc;
+      document.getElementById('comp-detail-status').textContent = d.status;
+      document.getElementById('comp-detail-status').className = `text-[10px] px-2 py-0.5 rounded border ${d.statusClass}`;
+      document.getElementById('comp-detail-desc').nextElementSibling.innerHTML = `<strong class="text-cyan-300">Bằng chứng:</strong> ${d.evidence}`;
+
+      ['dark_energy', 'dark_matter', 'ordinary'].forEach(k => {
+        const btn = document.getElementById(`comp-btn-${k}`);
+        btn.className = k === key
+          ? 'p-2 rounded-xl bg-slate-800/90 border border-cyan-400 text-center transition'
+          : 'p-2 rounded-xl bg-slate-900/80 border border-slate-800 text-center hover:border-slate-600 transition';
+      });
+      playClickTone(500);
+    }
+
+    function initTimeline() {
+      const box = document.getElementById('timeline-steps');
+      box.innerHTML = COSMIC_TIMELINE.map((t, i) => `
+        <button onclick="selectTimelineStep(${i})" data-tl-idx="${i}"
+          class="shrink-0 px-3.5 py-2 rounded-xl border text-left transition ${i === 0 ? 'bg-amber-500/20 border-amber-400 text-white' : 'bg-slate-950/80 border-slate-800 text-slate-400 hover:text-white'}">
+          <div class="font-mono-tech text-[11px] ${i === 0 ? 'text-amber-300' : 'text-cyan-400'}">${t.step}</div>
+          <div class="text-xs font-semibold whitespace-nowrap">${t.label}</div>
+        </button>
+      `).join('');
+    }
+
+    function selectTimelineStep(idx) {
+      const t = COSMIC_TIMELINE[idx];
+      if (!t) return;
+      document.querySelectorAll('[data-tl-idx]').forEach(btn => {
+        const active = Number(btn.getAttribute('data-tl-idx')) === idx;
+        btn.className = active
+          ? 'shrink-0 px-3.5 py-2 rounded-xl border text-left transition bg-amber-500/20 border-amber-400 text-white'
+          : 'shrink-0 px-3.5 py-2 rounded-xl border text-left transition bg-slate-950/80 border-slate-800 text-slate-400 hover:text-white';
+      });
+      document.getElementById('tl-time-badge').textContent = t.time;
+      document.getElementById('tl-temp-badge').textContent = t.temp;
+      document.getElementById('tl-title').textContent = t.title;
+      document.getElementById('tl-desc').textContent = t.desc;
+      document.getElementById('tl-physics').textContent = t.physics;
+      document.getElementById('tl-evidence').textContent = t.evidence;
+      playClickTone(580);
+    }
+
+    // =========================================================================
+    // 6. BÁCH KHOA TOÀN THƯ 6 TẦNG & TÌM KIẾM TOÀN TRI
+    // =========================================================================
+    let activeEncyLayer = 'all';
+
+    function initEncyclopediaTabs() {
+      const tabs = [
+        { id: 'all', label: 'Tất cả (11)' },
+        { id: 'origin', label: '1. Khởi nguyên' },
+        { id: 'composition', label: '2. Thành phần' },
+        { id: 'galaxies', label: '3. Thiên hà & Sao' },
+        { id: 'solar', label: '4. Hệ Mặt Trời' },
+        { id: 'observatory', label: '5. Kính viễn vọng' },
+        { id: 'frontier', label: '6. Biên giới' }
+      ];
+      document.getElementById('ency-category-tabs').innerHTML = tabs.map(t => `
+        <button onclick="filterEncyLayer('${t.id}')" data-elayer="${t.id}"
+          class="px-3 py-1.5 rounded-xl text-xs font-medium border transition ${t.id === 'all' ? 'bg-emerald-500/20 border-emerald-400 text-emerald-300' : 'bg-slate-950/80 border-slate-800 text-slate-400 hover:text-white'}">
+          ${t.label}
+        </button>
+      `).join('');
+      renderEncyclopediaGrid();
+    }
+
+    function filterEncyLayer(layer) {
+      activeEncyLayer = layer;
+      document.querySelectorAll('[data-elayer]').forEach(btn => {
+        const active = btn.getAttribute('data-elayer') === layer;
+        btn.className = active
+          ? 'px-3 py-1.5 rounded-xl text-xs font-medium border transition bg-emerald-500/20 border-emerald-400 text-emerald-300'
+          : 'px-3 py-1.5 rounded-xl text-xs font-medium border transition bg-slate-950/80 border-slate-800 text-slate-400 hover:text-white';
+      });
+      renderEncyclopediaGrid();
+      playClickTone(490);
+    }
+
+    function renderEncyclopediaGrid() {
+      const list = activeEncyLayer === 'all'
+        ? ENCYCLOPEDIA_ITEMS
+        : ENCYCLOPEDIA_ITEMS.filter(item => item.layer === activeEncyLayer);
+
+      document.getElementById('encyclopedia-grid').innerHTML = list.map(item => {
+        const isVerified = item.status === 'verified';
+        const badgeHtml = isVerified
+          ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-medium bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">✓ Đã kiểm chứng</span>`
+          : `<span class="px-2 py-0.5 rounded-md text-[10px] font-medium bg-amber-500/20 text-amber-300 border border-amber-400/30">? Giả thuyết / Nghiên cứu</span>`;
+
+        return `
+          <article onclick="openEncyModal('${item.id}')" class="obs-glass obs-card-hover rounded-2xl overflow-hidden cursor-pointer flex flex-col justify-between">
+            <div>
+              <div class="relative h-44 w-full bg-slate-950 overflow-hidden">
+                <img src="${item.img}" alt="${item.title}" loading="lazy"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                  class="w-full h-full object-cover opacity-85 hover:scale-105 transition-transform duration-500">
+                <div style="display:none; background:${item.fallbackBg};" class="absolute inset-0 flex-col items-center justify-center text-cyan-300">
+                  <i class="fa-solid ${item.fallbackIcon} text-4xl mb-2 opacity-80"></i>
+                  <span class="text-[11px] font-mono-tech text-slate-300">Minh họa vật lý</span>
+                </div>
+                <div class="absolute inset-0 bg-gradient-to-t from-[#090e1c] via-transparent to-transparent"></div>
+                <div class="absolute top-3 left-3">${badgeHtml}</div>
+              </div>
+
+              <div class="p-5">
+                <div class="text-[11px] font-mono-tech text-cyan-400 mb-1">${item.layerName}</div>
+                <h3 class="font-display text-lg font-bold text-white mb-1.5">${item.title}</h3>
+                <p class="text-xs text-slate-300 leading-relaxed line-clamp-3">${item.overview}</p>
+              </div>
+            </div>
+
+            <div class="px-5 pb-4 pt-2 border-t border-slate-800/70 flex items-center justify-between text-xs text-cyan-300 font-medium">
+              <span>Đọc hồ sơ chi tiết</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function openEncyModal(id) {
+      const item = ENCYCLOPEDIA_ITEMS.find(i => i.id === id);
+      if (!item) return;
+
+      const modal = document.getElementById('ency-modal');
+      const img = document.getElementById('modal-img');
+      const fb = document.getElementById('modal-img-fallback');
+
+      img.style.display = 'block';
+      fb.classList.add('hidden');
+      fb.style.background = item.fallbackBg;
+      fb.innerHTML = `<i class="fa-solid ${item.fallbackIcon} text-5xl text-cyan-300 mb-2"></i><span class="text-xs font-mono-tech text-slate-300">${item.title}</span>`;
+
+      img.onerror = () => {
+        img.style.display = 'none';
+        fb.classList.remove('hidden');
+      };
+      img.src = item.img;
+
+      document.getElementById('modal-category-badge').textContent = item.layerName;
+      const stBadge = document.getElementById('modal-status-badge');
+      if (item.status === 'verified') {
+        stBadge.textContent = '✓ Đã kiểm chứng thực nghiệm';
+        stBadge.className = 'px-2.5 py-1 rounded-lg text-xs font-medium bg-emerald-500/20 text-emerald-300 border border-emerald-400/40';
+      } else {
+        stBadge.textContent = '? Giả thuyết / Đang nghiên cứu';
+        stBadge.className = 'px-2.5 py-1 rounded-lg text-xs font-medium bg-amber-500/20 text-amber-300 border border-amber-400/40';
+      }
+
+      document.getElementById('modal-title').textContent = item.title;
+      document.getElementById('modal-subtitle').textContent = item.subtitle;
+      document.getElementById('modal-overview').textContent = item.overview;
+      document.getElementById('modal-verified-text').textContent = item.verified;
+      document.getElementById('modal-hypothesis-text').textContent = item.hypothesis;
+      document.getElementById('modal-specs').innerHTML = item.specs.map(s => `<span>• ${s}</span>`).join('');
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      playClickTone(620);
+    }
+
+    function closeEncyModal() {
+      const modal = document.getElementById('ency-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // Tìm kiếm Toàn Tri kết hợp Bách Khoa + Hành tinh + Quy mô
+    function handleGlobalSearch() {
+      const q = document.getElementById('global-search-input').value.trim().toLowerCase();
+      const status = document.getElementById('status-filter').value;
+      const layer = document.getElementById('layer-filter').value;
+      const box = document.getElementById('quick-search-results');
+      const grid = document.getElementById('search-results-grid');
+
+      if (!q && status === 'all' && layer === 'all') {
+        box.classList.add('hidden');
+        return;
+      }
+
+      box.classList.remove('hidden');
+
+      const matched = ENCYCLOPEDIA_ITEMS.filter(item => {
+        const matchText = !q ||
+          item.title.toLowerCase().includes(q) ||
+          item.overview.toLowerCase().includes(q) ||
+          item.verified.toLowerCase().includes(q) ||
+          item.hypothesis.toLowerCase().includes(q);
+        const matchStatus = status === 'all' || item.status === status;
+        const matchLayer = layer === 'all' || item.layer === layer;
+        return matchText && matchStatus && matchLayer;
+      });
+
+      document.getElementById('search-count-label').textContent = `Tìm thấy ${matched.length} hồ sơ tri thức phù hợp`;
+
+      if (matched.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-xs text-slate-400 py-4 text-center">Không tìm thấy mục từ phù hợp. Hãy thử từ khóa khác như "Lỗ đen", "James Webb", "Big Bang"...</div>`;
+        return;
+      }
+
+      grid.innerHTML = matched.map(m => `
+        <div onclick="openEncyModal('${m.id}')" class="p-3 rounded-xl bg-slate-950/90 border border-slate-800 hover:border-cyan-400/60 cursor-pointer transition">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <span class="text-[10px] font-mono-tech text-cyan-400">${m.layerName}</span>
+            <span class="text-[10px] ${m.status === 'verified' ? 'text-emerald-400' : 'text-amber-400'}">${m.status === 'verified' ? '✓ Kiểm chứng' : '? Giả thuyết'}</span>
+          </div>
+          <div class="font-display font-bold text-sm text-white">${m.title}</div>
+          <p class="text-[11px] text-slate-400 line-clamp-2 mt-1">${m.overview}</p>
+        </div>
+      `).join('');
+    }
+
+    function resetSearch() {
+      document.getElementById('global-search-input').value = '';
+      document.getElementById('status-filter').value = 'all';
+      document.getElementById('layer-filter').value = 'all';
+      document.getElementById('quick-search-results').classList.add('hidden');
+    }
+
+    // =========================================================================
+    // 7. MÁY TÍNH GIÃN NỞ THỜI GIAN EINSTEIN & QUY ĐỔI LIÊN HÀNH TINH
+    // =========================================================================
+    let relMode = 'velocity';
+
+    function setRelativityMode(mode) {
+      relMode = mode;
+      const vBtn = document.getElementById('rel-mode-vel');
+      const gBtn = document.getElementById('rel-mode-grav');
+      const vBox = document.getElementById('rel-vel-box');
+      const gBox = document.getElementById('rel-grav-box');
+
+      if (mode === 'velocity') {
+        vBtn.className = 'py-1.5 px-2 rounded-lg text-xs font-medium bg-indigo-500 text-white transition';
+        gBtn.className = 'py-1.5 px-2 rounded-lg text-xs font-medium text-slate-400 hover:text-white transition';
+        vBox.classList.remove('hidden');
+        gBox.classList.add('hidden');
+      } else {
+        gBtn.className = 'py-1.5 px-2 rounded-lg text-xs font-medium bg-amber-500 text-slate-950 font-semibold transition';
+        vBtn.className = 'py-1.5 px-2 rounded-lg text-xs font-medium text-slate-400 hover:text-white transition';
+        gBox.classList.remove('hidden');
+        vBox.classList.add('hidden');
+      }
+      calcTimeDilation();
+      playClickTone(510);
+    }
+
+    function calcTimeDilation() {
+      let gamma = 1;
+      if (relMode === 'velocity') {
+        const pct = parseFloat(document.getElementById('rel-vel-slider').value);
+        const beta = pct / 100;
+        gamma = 1 / Math.sqrt(1 - beta * beta);
+        document.getElementById('rel-vel-label').textContent = `${pct.toFixed(1).replace('.', ',')}% c`;
+        const kms = Math.round(beta * 299792.458).toLocaleString('vi-VN');
+        document.getElementById('rel-kms-label').textContent = `${kms} km/giây`;
+      } else {
+        const ratio = parseFloat(document.getElementById('rel-grav-slider').value);
+        // Giãn nở thời gian hấp dẫn: t_earth = t_ship / sqrt(1 - Rs / r)
+        gamma = 1 / Math.sqrt(1 - (1 / ratio));
+        document.getElementById('rel-grav-label').textContent = `${ratio.toFixed(2).replace('.', ',')} Rₛ`;
+      }
+
+      document.getElementById('rel-earth-years').textContent = gamma.toFixed(2).replace('.', ',');
+      document.getElementById('rel-gamma-val').textContent = `${gamma.toFixed(2).replace('.', ',')}x`;
+    }
+
+    function renderPlanetaryCalc() {
+      const w = Math.max(0, parseFloat(document.getElementById('calc-weight-input').value) || 0);
+      const age = Math.max(0, parseFloat(document.getElementById('calc-age-input').value) || 0);
+
+      document.getElementById('planetary-calc-grid').innerHTML = CALC_BODIES.map(b => {
+        let weightStr;
+        if (b.isExtreme) {
+          const billionTons = ((w * b.g) / 1e12).toFixed(1).replace('.', ',');
+          weightStr = `${billionTons} tỷ tấn`;
+        } else {
+          weightStr = `${(w * b.g).toFixed(1).replace('.', ',')} kg`;
+        }
+        const ageStr = `${(age / b.yearRatio).toFixed(2).replace('.', ',')} năm`;
+
+        return `
+          <div class="bg-slate-950/75 border border-slate-800 hover:border-cyan-500/40 rounded-xl p-3 transition">
+            <div class="flex items-center gap-2 mb-2">
+              <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${b.color}"></span>
+              <span class="font-display font-bold text-xs text-white truncate">${b.name}</span>
+            </div>
+            <div class="space-y-1 text-[11px]">
+              <div class="flex justify-between">
+                <span class="text-slate-400">Nặng:</span>
+                <strong class="font-mono-tech text-cyan-300">${weightStr}</strong>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-slate-400">Tuổi:</span>
+                <strong class="font-mono-tech text-purple-300">${ageStr}</strong>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 8. WEB AUDIO API — ÂM THANH NỀN KHÔNG GIAN & XUNG NHỊP SAO PULSAR
+    // =========================================================================
+    let audioCtx = null;
+    let audioState = 0; // 0: Tắt, 1: Không gian sâu, 2: Sao Pulsar
+    let spaceNodes = [];
+    let pulsarTimer = null;
+
+    function toggleAudioMode() {
+      audioState = (audioState + 1) % 3;
+      const btn = document.getElementById('audio-btn');
+      const icon = document.getElementById('audio-icon');
+      const text = document.getElementById('audio-text');
+
+      stopAllSpaceAudio();
+
+      if (audioState === 0) {
+        icon.className = 'fa-solid fa-volume-xmark text-slate-400';
+        text.textContent = 'Âm thanh: Tắt';
+        btn.classList.remove('border-cyan-400', 'text-cyan-300');
+      } else {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        btn.classList.add('border-cyan-400', 'text-cyan-300');
+
+        if (audioState === 1) {
+          icon.className = 'fa-solid fa-volume-high text-cyan-400 animate-pulse';
+          text.textContent = 'Không gian sâu';
+          startDeepSpaceDrone();
+        } else {
+          icon.className = 'fa-solid fa-wave-square text-amber-400 animate-pulse';
+          text.textContent = 'Nhịp Sao Pulsar';
+          startPulsarSonification();
+        }
+      }
+    }
+
+    function startDeepSpaceDrone() {
+      if (!audioCtx) return;
+      const gain = audioCtx.createGain();
+      gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.04, audioCtx.currentTime + 1.2);
+
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(160, audioCtx.currentTime);
+
+      const osc1 = audioCtx.createOscillator();
+      osc1.type = 'sine';
+      osc1.frequency.setValueAtTime(55, audioCtx.currentTime); // A1
+
+      const osc2 = audioCtx.createOscillator();
+      osc2.type = 'triangle';
+      osc2.frequency.setValueAtTime(82.41, audioCtx.currentTime); // E2
+
+      osc1.connect(filter);
+      osc2.connect(filter);
+      filter.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      osc1.start();
+      osc2.start();
+      spaceNodes = [osc1, osc2, gain];
+    }
+
+    function startPulsarSonification() {
+      // Mô phỏng xung nhịp sao Pulsar PSR B0329+54 (~1.4 nhịp/giây)
+      const triggerPulse = () => {
+        if (!audioCtx || audioState !== 2) return;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(240, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(75, audioCtx.currentTime + 0.09);
+
+        gain.gain.setValueAtTime(0.07, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.09);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.09);
+      };
+      triggerPulse();
+      pulsarTimer = setInterval(triggerPulse, 714);
+    }
+
+    function stopAllSpaceAudio() {
+      if (pulsarTimer) {
+        clearInterval(pulsarTimer);
+        pulsarTimer = null;
+      }
+      spaceNodes.forEach(node => {
+        try {
+          if (node.stop) node.stop();
+          if (node.disconnect) node.disconnect();
+        } catch (e) {}
+      });
+      spaceNodes = [];
+    }
+
+    function playClickTone(freq = 500) {
+      if (!audioCtx || audioState === 0) return;
+      try {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(freq * 1.25, audioCtx.currentTime + 0.06);
+        gain.gain.setValueAtTime(0.035, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.06);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.06);
+      } catch (e) {}
+    }
+
+    // =========================================================================
+    // 9. KHỞI CHẠY TOÀN BỘ HỆ THỐNG KHI TẢI TRANG
+    // =========================================================================
+    window.addEventListener('resize', () => {
+      initBgCanvas();
+      resizeLabCanvas();
+    });
+
+    window.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeEncyModal();
+    });
+
+    window.onload = function () {
+      initBgCanvas();
+      drawBackgroundLoop();
+
+      initScalePresets();
+      updateScaleView(6);
+
+      resizeLabCanvas();
+      initSolarPills();
+      selectSolarBody('sun', false);
+      initBlackHoleParticles();
+      drawLabLoop();
+
+      initTimeline();
+      initEncyclopediaTabs();
+      calcTimeDilation();
+      renderPlanetaryCalc();
+    };
+  </script>
+</body>
+</html>
